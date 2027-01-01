@@ -8,10 +8,10 @@ import { env } from "@/config/env";
 export const siteConfig = {
   name: "Project Celestial",
   shortName: "Celestial",
-  legalName: "Project Celestial, Inc.",
+  legalName: "Project Celestial",
   description:
-    "Project Celestial is a premium software agency designing and engineering custom software, AI solutions, web applications, mobile applications, and product strategy for ambitious teams.",
-  tagline: "Engineering excellence, by design.",
+    "Project Celestial is Sahil Shaikh, an independent software engineer building web apps and AI features for founders and small teams — clear scope, regular demos, and code you own.",
+  tagline: "Web apps and AI features, built by the engineer you talk to.",
   url: env.NEXT_PUBLIC_SITE_URL,
   locale: "en_US",
   themeColor: {
@@ -19,12 +19,15 @@ export const siteConfig = {
     dark: "#25142E",
   },
   links: {
-    twitter: "https://twitter.com/projectcelestial",
-    linkedin: "https://www.linkedin.com/company/project-celestial",
-    github: "https://github.com/project-celestial",
+    linkedin: "https://www.linkedin.com/in/sahil-shaikh-511a74237/",
+    github: "https://github.com/Sahil-tried-coding/",
   },
   contact: {
-    email: "hello@projectcelestial.dev",
+    email: "sahiltriedcoding@gmail.com",
+  },
+  founder: {
+    name: "Sahil Shaikh",
+    role: "Independent software engineer",
   },
   keywords: [
     "software agency",

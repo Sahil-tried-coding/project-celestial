@@ -9,7 +9,7 @@ export function AboutPhilosophy() {
       title: "Architectural Rigor",
       badge: "Foundation",
       description:
-        "We approach architecture with care. Clear service boundaries, thoughtful data models and reliable API contracts help products stay maintainable as needs evolve.",
+        "I approach architecture with care. Clear service boundaries, thoughtful data models and reliable API contracts help products stay maintainable as needs evolve.",
       details: ["Clear system boundaries", "Well-defined API contracts", "Thoughtful data migrations"],
     },
     {
@@ -17,7 +17,7 @@ export function AboutPhilosophy() {
       title: "Luminous Craft",
       badge: "Experience",
       description:
-        "Technical excellence without visual distinction is incomplete. We sculpt interfaces with natural physical motion, thoughtful typographic hierarchy, and tactile ergonomics that make complex tools feel intuitive.",
+        "Technical excellence without visual distinction is incomplete. I sculpt interfaces with natural physical motion, thoughtful typographic hierarchy, and tactile ergonomics that make complex tools feel intuitive.",
       details: ["Fluid, purposeful interactions", "Accessibility-aware design", "Cohesive design token systems"],
     },
     {
@@ -25,7 +25,7 @@ export function AboutPhilosophy() {
       title: "Enduring Velocity",
       badge: "Execution",
       description:
-        "We eliminate bureaucratic drag through tight multidisciplinary squads. Product designers and principal engineers collaborate directly, translating ambition into production software at extraordinary pace.",
+        "No bureaucratic drag: you work directly with the engineer building it, so decisions happen in hours, not status meetings.",
       details: ["Repeatable delivery workflows", "Quality checks and refinement", "Clear project communication"],
     },
   ];
@@ -34,7 +34,7 @@ export function AboutPhilosophy() {
     <section
       id="about"
       className="relative scroll-mt-24 overflow-hidden py-24 max-sm:py-16 sm:py-32"
-      aria-label="About the Studio"
+      aria-label="How I work"
     >
       {/* Ambient background glows */}
       <div
@@ -51,7 +51,7 @@ export function AboutPhilosophy() {
           <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/30 bg-[#25142E]/70 px-4 py-1.5 backdrop-blur-md mb-4">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E0AED0]">
-              Studio Philosophy
+              How I work
             </span>
           </div>
 
@@ -60,7 +60,7 @@ export function AboutPhilosophy() {
           </h2>
 
           <p className="mt-4 text-sm max-sm:text-[15px] sm:text-base text-white/75 max-sm:text-white/85 leading-relaxed font-normal">
-            Project Celestial brings software engineering, product thinking and thoughtful design together. We focus on building digital tools around real workflows, clear goals and the people who use them.
+            Project Celestial is my independent practice: software engineering, product thinking and thoughtful design, built around real workflows, clear goals and the people who use them.
           </p>
         </div>
 

@@ -65,7 +65,6 @@ export function constructMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      creator: "@projectcelestial",
       ...(image ? { images: [image] } : {}),
     },
     robots: noIndex

@@ -1,4 +1,6 @@
 "use client";
+
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import {
@@ -248,13 +250,13 @@ MobileNavToggle.displayName = "MobileNavToggle";
 
 export const NavbarLogo = () => {
   return (
-    <a
-      href="#"
+    <Link
+      href="/"
       className="relative z-20 mr-4 flex items-center gap-1.5 px-2 py-1 max-sm:min-h-11 text-xs font-semibold tracking-[0.2em] text-white uppercase transition-colors hover:text-[#E0AED0]"
     >
       <span>CELESTIAL</span>
       <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
-    </a>
+    </Link>
   );
 };
 

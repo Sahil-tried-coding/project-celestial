@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { HeroIntro, LogoMark } from "@/components/shared/logo-intro";
 import { BrandManifesto } from "@/components/sections/brand-manifesto";
@@ -8,6 +9,7 @@ import { SelectedWork } from "@/components/sections/selected-work";
 import { FutureStatement } from "@/components/sections/future-statement";
 import { AboutPhilosophy } from "@/components/sections/about-philosophy";
 import { ContactCTA } from "@/components/sections/contact-cta";
+import { Founder } from "@/components/sections/founder";
 import WarpField from "@/components/WarpField";
 import { constructMetadata } from "@/lib/seo/metadata";
 import { Layers, Zap, Globe } from "lucide-react";
@@ -191,21 +193,20 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* ── Project Celestial script heading ── */}
-              <div className="max-w-[600px]">
-                <h1 className="text-left">
-                  <LogoMark />
-                </h1>
+              {/* ── Brand signature, then outcome-led H1 ── */}
+              <div className="pc-fade-in-content max-w-[600px]">
+                <LogoMark compact />
               </div>
+              <h1 className="pc-fade-in-content mt-4 sm:mt-5 max-w-[640px] text-left font-display text-[34px] leading-[1.08] font-semibold tracking-tight text-white max-sm:text-[32px] sm:text-5xl lg:text-[56px]">
+                Web apps and AI features, built by the engineer you talk to.
+              </h1>
 
               {/* ── Description ── */}
               <p className="pc-fade-in-content mt-5 sm:mt-6 max-w-[480px] text-left text-sm sm:text-base lg:text-lg leading-relaxed text-white/80 max-sm:text-white/85 font-normal">
-                <span className="max-sm:block max-sm:text-[17px] max-sm:leading-[1.55] max-sm:font-medium max-sm:text-white">
-                  Engineering excellence, by design.
-                </span>{" "}
                 <span className="max-sm:text-[15px] max-sm:leading-[1.6]">
-                  We build custom software, AI solutions, and web applications for teams
-                  who don&apos;t compromise.
+                  I&apos;m Sahil Shaikh, an independent software engineer. I design, build
+                  and ship production software for founders and small teams — clear scope,
+                  regular demos, and code you own.
                 </span>
               </p>
 
@@ -215,17 +216,17 @@ export default function HomePage() {
                   href="#contact"
                   className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 max-sm:w-full max-sm:min-h-[52px] max-sm:text-[15px] max-sm:font-semibold text-sm font-bold text-[#25142E] transition-[transform,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#E0AED0] hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_28px_rgba(255,255,255,0.3)] cursor-pointer select-none"
                 >
-                  Book a call
+                  Book a 20-min call
                 </a>
-                <a
-                  href="#projects"
+                <Link
+                  href="/work/project-celestial"
                   className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#7F639F]/50 max-sm:border-white/25 bg-[#3C4A8F]/30 max-sm:bg-[#160e24]/85 px-6 py-3.5 max-sm:w-full max-sm:min-h-[48px] text-sm font-medium text-white backdrop-blur-md transition-[transform,background-color,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#E0AED0]/60 hover:bg-[#7F639F]/30 hover:scale-[1.03] active:scale-[0.97] cursor-pointer select-none"
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white" aria-hidden="true">
                     <polygon points="6 3 20 12 6 21 6 3" />
                   </svg>
-                  See our work
-                </a>
+                  See a live build
+                </Link>
               </div>
 
               {/* ── Service Cards row (bottom, matching mockup) ── */}
@@ -267,7 +268,10 @@ export default function HomePage() {
       {/* SECTION G — ABOUT & STUDIO PHILOSOPHY */}
       <AboutPhilosophy />
 
-      {/* SECTION H — FINAL CONVERSION CTA */}
+      {/* SECTION H — FOUNDER */}
+      <Founder />
+
+      {/* SECTION I — FINAL CONVERSION CTA */}
       <ContactCTA />
     </>
   );

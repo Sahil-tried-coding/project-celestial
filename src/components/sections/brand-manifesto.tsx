@@ -102,7 +102,7 @@ export function BrandManifesto() {
         </h2>
 
         <p className="mx-auto mt-6 max-w-2xl max-sm:max-w-[34ch] text-sm max-sm:text-[15px] sm:text-base text-white/70 max-sm:text-white/85 font-normal leading-relaxed max-sm:leading-[1.6]">
-          From concept to constellation. We synthesize strategic architecture, intelligent automation, and fluid interface design into unified digital engines.
+          From first sketch to shipped product: clear architecture, practical automation, and interfaces people can actually use.
         </p>
       </div>
     </section>

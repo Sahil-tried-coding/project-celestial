@@ -50,12 +50,12 @@ export function Footer() {
           </div>
 
           {/* Mobile (<640px): full-width Book a call CTA */}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hidden max-sm:flex max-sm:min-h-[52px] w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-[#25142E] shadow-[0_0_24px_rgba(255,255,255,0.2)] active:scale-[0.98]"
           >
-            Book a call
-          </a>
+            Book a 20-min call
+          </Link>
 
           {/* Column 1: Capabilities */}
           <div>
@@ -64,24 +64,24 @@ export function Footer() {
             </p>
             <ul className="space-y-2.5 max-sm:space-y-0 text-xs sm:text-sm">
               <li>
-                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                <Link href="/#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Custom Software
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                <Link href="/#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   AI Systems
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                <Link href="/#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Web Platforms
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                <Link href="/#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Product Design
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -93,24 +93,24 @@ export function Footer() {
             </p>
             <ul className="space-y-2.5 max-sm:space-y-0 text-xs sm:text-sm">
               <li>
-                <a href="#about" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
-                  Philosophy
-                </a>
+                <Link href="/about" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                  About Sahil
+                </Link>
               </li>
               <li>
-                <a href="#projects" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
-                  Explorations
-                </a>
+                <Link href="/work" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                  Work
+                </Link>
               </li>
               <li>
-                <a href="#manifesto" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
-                  Brand Manifesto
-                </a>
+                <Link href="/work/project-celestial" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                  Live build case study
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
-                  Partnerships
-                </a>
+                <Link href="/#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                  Contact
+                </Link>
               </li>
             </ul>
           </div>
@@ -122,13 +122,18 @@ export function Footer() {
             </p>
             <ul className="space-y-2.5 max-sm:space-y-0 text-xs sm:text-sm">
               <li>
-                <a href="#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
-                  Get in touch
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px] break-all">
+                  {siteConfig.contact.email}
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
-                  Start a project
+                <a href={siteConfig.links.github} target="_blank" rel="noreferrer" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
+                  LinkedIn
                 </a>
               </li>
               <li>

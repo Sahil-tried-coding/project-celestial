@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
   IconArrowUpRight,
@@ -36,25 +37,25 @@ interface MobileGlassDrawerProps {
 const CAPABILITY_DISCIPLINES = [
   {
     label: "Custom Software",
-    href: "#capabilities",
+    href: "/#capabilities",
     dotColor: "#E0AED0",
     glowColor: "rgba(224, 174, 208, 0.85)",
   },
   {
     label: "AI Systems",
-    href: "#capabilities",
+    href: "/#capabilities",
     dotColor: "#FFFFFF",
     glowColor: "rgba(224, 174, 208, 0.92)",
   },
   {
     label: "Web Platforms",
-    href: "#capabilities",
+    href: "/#capabilities",
     dotColor: "#7F639F",
     glowColor: "rgba(127, 99, 159, 0.92)",
   },
   {
     label: "Product Design",
-    href: "#capabilities",
+    href: "/#capabilities",
     dotColor: "#3C4A8F",
     glowColor: "rgba(60, 74, 143, 0.95)",
   },
@@ -245,9 +246,13 @@ export function MobileGlassDrawer({
       return;
     }
 
-    if (href.startsWith("#")) {
+    if (href.startsWith("#") || href.startsWith("/#")) {
+      if (href.startsWith("/#") && window.location.pathname !== "/") {
+        onClose();
+        return; // let the browser navigate home, then to the anchor
+      }
       e.preventDefault();
-      const targetId = href.slice(1);
+      const targetId = href.slice(href.indexOf("#") + 1);
       onClose();
 
       // Wait until scroll lock cleanup commits cleanly before scrolling to the target section
@@ -260,8 +265,9 @@ export function MobileGlassDrawer({
               block: "start",
             });
           }
-          if (window.location.hash !== href) {
-            window.history.pushState(null, "", href);
+          const hash = `#${targetId}`;
+          if (window.location.hash !== hash) {
+            window.history.pushState(null, "", hash);
           }
         });
       });
@@ -342,9 +348,9 @@ export function MobileGlassDrawer({
           <GlassPanel ref={panelRef} className="w-full">
             {/* Header: Seamless Celestial Branding + Luminous Circular Close Orb */}
             <div className="flex items-center justify-between gap-3 px-4 pt-3.5 pb-2">
-              <a
-                href="#"
-                onClick={(e) => handleLinkSelect(e, "#")}
+              <Link
+                href="/"
+                onClick={(e) => handleLinkSelect(e, "/")}
                 className="flex items-center gap-3 min-w-0 rounded-full py-0.5 pr-2 focus-visible:outline-2 focus-visible:outline-[#E0AED0]"
               >
                 <div className={styles.brandOrb} aria-hidden="true">
@@ -366,7 +372,7 @@ export function MobileGlassDrawer({
                     Creative Technology
                   </span>
                 </div>
-              </a>
+              </Link>
 
               <button
                 ref={closeButtonRef}
@@ -546,17 +552,17 @@ export function MobileGlassDrawer({
               }}
               className="border-t border-white/12 px-4 pt-3 pb-3.5"
             >
-              <a
-                href="#contact"
-                onClick={(e) => handleLinkSelect(e, "#contact")}
+              <Link
+                href="/#contact"
+                onClick={(e) => handleLinkSelect(e, "/#contact")}
                 className={cn(
                   styles.ctaPrimary,
                   "flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#25142E] shadow-[0_8px_24px_rgba(20,9,28,0.42),0_0_20px_rgba(224,174,208,0.28)]",
                 )}
               >
-                <span>Contact us</span>
+                <span>Book a call</span>
                 <IconArrowUpRight className="h-4 w-4" stroke={2.2} aria-hidden="true" />
-              </a>
+              </Link>
 
               <div className="mt-2.5 flex items-center justify-between px-1 text-[11px] font-mono text-white/65">
                 <span className="inline-flex items-center gap-1.5">

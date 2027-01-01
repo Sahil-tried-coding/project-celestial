@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { projects } from "@/data/projects";
 import { LaptopProjectShowcase } from "@/components/sections/laptop-showcase";
@@ -42,12 +43,37 @@ export function SelectedWork() {
             </span>
           </div>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-[42px] md:leading-[1.14]">
-            Selected Explorations
+            Live build & explorations
           </h2>
           <p className="mt-3 max-w-xl text-sm max-sm:text-[15px] sm:text-base text-white/70 max-sm:text-white/85">
-            Illustrative directions across software, AI, web platforms and product design.
+            One real, live build you can open and test — plus clearly labelled concept explorations. No fake client work.
           </p>
         </div>
+      </div>
+
+      {/* Live build case study — real, clickable proof */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 max-sm:px-5 sm:px-6 lg:px-8 mb-10 sm:mb-14">
+        <Link
+          href="/work/project-celestial"
+          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border border-[#E0AED0]/35 bg-gradient-to-r from-[#2e1939]/90 via-[#25142E]/85 to-[#1c0c24]/95 p-6 max-sm:p-5 sm:p-8 backdrop-blur-xl transition-[border-color,box-shadow] duration-200 hover:border-[#E0AED0]/70 hover:shadow-[0_20px_50px_-10px_rgba(20,10,28,0.95),0_0_30px_rgba(224,174,208,0.18)]"
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0AED0]">
+              Live build · Own product / R&amp;D
+            </p>
+            <h3 className="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white group-hover:text-[#E0AED0] transition-colors">
+              Project Celestial — this very site
+            </h3>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
+              Next.js 16, a scroll-driven 3D MacBook, a mobile experience rebuilt
+              from a structured audit. Open the case study, then open the live site
+              and check every claim yourself.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-3 max-sm:min-h-[48px] max-sm:justify-center text-sm font-semibold text-[#25142E]">
+            See a live build <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </Link>
       </div>
 
       {/* Scroll-Driven 3D Laptop Project Showcase (full viewport width for cinematic stage) */}
@@ -148,7 +174,9 @@ export function SelectedWork() {
                         <Icon className="h-3.5 w-3.5" />
                         <span>{project.category}</span>
                       </div>
-                      <span className="text-xs font-mono text-white/50">{project.year}</span>
+                      <span className="rounded-full border border-white/20 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-white/65">
+                        Concept
+                      </span>
                     </div>
 
                     {/* Title & Tagline */}
@@ -190,13 +218,13 @@ export function SelectedWork() {
                       ))}
                     </div>
 
-                    <a
-                      href="#contact"
+                    <Link
+                      href="/#contact"
                       className="inline-flex items-center gap-1.5 max-sm:min-h-11 text-xs font-semibold text-[#E0AED0] group-hover:text-white transition-colors"
                     >
                       <span>Discuss Architecture</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
+                    </Link>
                   </div>
                 </motion.div>
               );

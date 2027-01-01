@@ -63,7 +63,10 @@ export function HeroIntro({ children }: { children: React.ReactNode }) {
  * controlled by the nearest `.pc-intro` ancestor (see `HeroIntro`) —
  * this component has no timing or session logic of its own.
  */
-export function LogoMark() {
+export function LogoMark({ compact = false }: { compact?: boolean }) {
+  const widthClass = compact
+    ? "w-[min(56vw,300px)] max-sm:w-[min(62vw,260px)]"
+    : "w-[min(80vw,580px)] max-sm:w-[min(88vw,580px)]";
   return (
     <span className="pc-logo-mask relative inline-block">
       <Image
@@ -72,7 +75,7 @@ export function LogoMark() {
         width={1956}
         height={313}
         priority
-        className="block h-auto w-[min(80vw,580px)] max-sm:w-[min(88vw,580px)] max-sm:drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] dark:hidden"
+        className={`block h-auto ${widthClass} max-sm:drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] dark:hidden`}
       />
       <Image
         src="/images/logo-dark.png"
@@ -80,7 +83,7 @@ export function LogoMark() {
         width={1956}
         height={313}
         priority
-        className="hidden h-auto w-[min(80vw,580px)] max-sm:w-[min(88vw,580px)] max-sm:drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] dark:block"
+        className={`hidden h-auto ${widthClass} max-sm:drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] dark:block`}
       />
       <span className="pc-pen-cursor" aria-hidden="true" />
     </span>

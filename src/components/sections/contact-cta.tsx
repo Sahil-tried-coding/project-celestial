@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { Mail, Check, Send, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { siteConfig } from "@/config/site";
 
 export function ContactCTA() {
   const [copied, setCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formError, setFormError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,14 +17,32 @@ export function ContactCTA() {
   });
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("hello@projectcelestial.dev");
+    navigator.clipboard.writeText(siteConfig.contact.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.email || !formData.name) return;
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    if (!name || !email || !message) {
+      setFormError("Please add your name, email and a few words about the project.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormError("That email address doesn't look complete.");
+      return;
+    }
+    setFormError("");
+    const subject = encodeURIComponent(`Project inquiry — ${formData.service}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nService: ${formData.service}\n\n${message}`,
+    );
+    // Honest delivery: open the visitor's own email app, prefilled.
+    // Nothing is "sent" until they press send there.
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
     setFormSubmitted(true);
   };
 
@@ -30,7 +50,7 @@ export function ContactCTA() {
     <section
       id="contact"
       className="relative scroll-mt-24 overflow-hidden py-24 max-sm:py-16 sm:py-32"
-      aria-label="Contact and Partnership"
+      aria-label="Contact"
     >
       {/* Ambient background glows */}
       <div
@@ -55,7 +75,7 @@ export function ContactCTA() {
               <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/35 bg-[#25142E]/80 px-4 py-1.5 backdrop-blur-md mb-6">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
                 <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E0AED0]">
-                  Initiate Partnership
+                  Start a conversation
                 </span>
               </div>
 
@@ -67,16 +87,16 @@ export function ContactCTA() {
               </h2>
 
               <p className="mt-5 text-sm max-sm:text-[15px] sm:text-base text-white/75 max-sm:text-white/85 leading-relaxed font-normal max-w-lg">
-                Tell us what you&apos;re trying to build. Share a few details and we can explore the right technical and product direction together.
+                Tell me what you&apos;re trying to build. You&apos;ll talk directly to me — the engineer who would design and write the code — not an account manager.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4 max-sm:flex-col max-sm:flex-nowrap max-sm:items-stretch max-sm:gap-3">
                 <a
-                  href="mailto:hello@projectcelestial.dev?subject=Project%20Inquiry"
+                  href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("Project inquiry — 20-min call")}`}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 max-sm:w-full max-sm:min-h-[52px] text-sm font-semibold text-[#25142E] transition-[transform,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#E0AED0] hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_25px_rgba(255,255,255,0.25)] cursor-pointer"
                 >
                   <Mail className="h-4 w-4" />
-                  <span>Book a discovery call</span>
+                  <span>Book a 20-min call</span>
                 </a>
 
                 {/* Copy Email Button */}
@@ -108,7 +128,7 @@ export function ContactCTA() {
                         className="inline-flex items-center gap-2"
                       >
                         <Mail className="h-4 w-4 text-white/70" />
-                        <span>Email us</span>
+                        <span>Copy my email</span>
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -121,7 +141,7 @@ export function ContactCTA() {
                   <span>Project enquiries welcome</span>
                 </div>
                 <span>•</span>
-                <span>Tell us what you have in mind</span>
+                <span>Direct reply from Sahil</span>
               </div>
             </div>
 
@@ -141,10 +161,10 @@ export function ContactCTA() {
                       <Sparkles className="h-7 w-7" />
                     </div>
                     <h3 className="font-display text-2xl font-semibold text-white">
-                      Transmission Received
+                      Your email app should be open
                     </h3>
                     <p className="text-sm text-white/75 max-w-sm mx-auto">
-                      Thank you, {formData.name}. Our principal engineers will review your project scope and respond within 24 hours.
+                      Thanks, {formData.name}. I prefilled an email to {siteConfig.contact.email} with your brief — just press send in your email app and it reaches me directly. Nothing was sent from this page itself.
                     </p>
                     <button
                       type="button"
@@ -154,7 +174,7 @@ export function ContactCTA() {
                       }}
                       className="mt-4 text-xs font-mono text-[#E0AED0] hover:underline cursor-pointer active:scale-[0.98] transition-transform"
                     >
-                      Send another message
+                      Write another brief
                     </button>
                   </motion.div>
                 ) : (
@@ -225,6 +245,7 @@ export function ContactCTA() {
                       <textarea
                         id="contact-message"
                         rows={3}
+                        required
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Briefly describe what you're looking to build..."
@@ -232,13 +253,22 @@ export function ContactCTA() {
                       />
                     </div>
 
+                    {formError ? (
+                      <p role="alert" className="text-sm text-[#E0AED0]">
+                        {formError}
+                      </p>
+                    ) : null}
+
                     <button
                       type="submit"
                       className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E0AED0] to-[#7F639F] py-3 max-sm:min-h-[52px] text-sm font-semibold text-[#25142E] shadow-[0_0_20px_rgba(224,174,208,0.3)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
                     >
-                      <span>Transmit Brief</span>
+                      <span>Open email to send</span>
                       <Send className="h-4 w-4" />
                     </button>
+                    <p className="text-xs text-white/55">
+                      This opens your email app with the brief prefilled to {siteConfig.contact.email}. No account, no spam list.
+                    </p>
                   </motion.form>
                 )}
               </AnimatePresence>
