@@ -21,13 +21,13 @@ export function SelectedWork() {
       className="relative scroll-mt-24 overflow-x-clip py-24 sm:py-32"
       aria-label="Selected Projects"
     >
-      {/* Ambient Cosmic Radial Nebulae (clipped inside absolute layer so sticky stage works) */}
+      {/* Ambient Cosmic Radial Nebulae (smooth multi-stop fade, zero horizontal seam behind sticky stage) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute left-1/3 top-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[150px]"
+          className="absolute inset-x-0 top-0 h-[1000px] opacity-25"
           style={{
             background:
-              "radial-gradient(circle, rgba(127, 99, 159, 0.45) 0%, rgba(60, 74, 143, 0.25) 50%, transparent 70%)",
+              "radial-gradient(ellipse 60% 55% at 32% 35%, rgba(127, 99, 159, 0.35) 0%, rgba(60, 74, 143, 0.16) 42%, rgba(37, 20, 46, 0) 78%)",
           }}
         />
       </div>

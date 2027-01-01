@@ -163,6 +163,7 @@ export function computeShowcaseState(
   progress: number,
   projectCount: number,
   isTablet: boolean,
+  viewportAspect = 16 / 10,
 ): ComputedShowcaseState {
   const p = clamp01(progress);
 
@@ -179,41 +180,49 @@ export function computeShowcaseState(
     clamp01((p - SHOWCASE_PHASES.exitStart) / (SHOWCASE_PHASES.exitEnd - SHOWCASE_PHASES.exitStart)),
   );
 
-  // Laptop body rotations: 3/4 isometric glance closed -> nearly straight-on when zoomed
+  // Laptop body rotations: 3/4 isometric glance closed -> straight-on when zoomed
   const baseScaleZ = isTablet ? 1.48 : 1.0;
 
-  const laptopRotYClosed = lerp(0.52, 0.34, tEnter);
+  const laptopRotYClosed = lerp(0.46, 0.28, tEnter);
   const laptopRotYOpen = lerp(laptopRotYClosed, 0.0, tZoom);
   const laptopRotY = lerp(laptopRotYOpen, -0.22, tExit);
 
-  const laptopRotXClosed = lerp(0.32, 0.22, tEnter);
-  const laptopRotXOpen = lerp(laptopRotXClosed, 0.04, tZoom);
-  const laptopRotX = lerp(laptopRotXOpen, 0.16, tExit);
+  const laptopRotXClosed = lerp(0.28, 0.18, tEnter);
+  const laptopRotXOpen = lerp(laptopRotXClosed, 0.02, tZoom);
+  const laptopRotX = lerp(laptopRotXOpen, 0.14, tExit);
 
-  const laptopRotZ = lerp(lerp(-0.04, 0, tOpen), 0.02, tExit);
+  const laptopRotZ = lerp(lerp(-0.03, 0, tOpen), 0.02, tExit);
 
   const laptopPosY =
-    lerp(-0.52, -0.34, tEnter) + lerp(0, -0.1, tOpen) + lerp(0, 0.06, tZoom) + lerp(0, -0.25, tExit);
+    lerp(-0.36, -0.22, tEnter) + lerp(0, -0.06, tOpen) + lerp(0, 0.04, tZoom) + lerp(0, -0.2, tExit);
 
   // Lid rotation around exact physical hinge
   const lidRotX = lerp(LID_CLOSED_ROT_X, LID_OPEN_ROT_X, tOpen);
 
-  // Exact world-space screen center when open for deadlock-accurate zoom centering
+  // Exact world-space screen center when open for fallback calculation
   const screenWorld = getScreenCenterWorld(laptopPosY, laptopRotX, lidRotX);
 
   // Camera keyframes
-  const camStart: Vec3 = { x: 1.55, y: 2.35, z: 6.1 * baseScaleZ };
-  const camOpen: Vec3 = { x: 0.9, y: 1.65, z: 5.55 * baseScaleZ };
+  const camStart: Vec3 = { x: 1.55, y: 2.3, z: 6.8 * baseScaleZ };
+  const camOpen: Vec3 = { x: 0.78, y: 1.38, z: 5.7 * baseScaleZ };
 
-  // Compute exact distance where the screen spans ~66–70% of viewport height — clear below navbar & above scroll rail
-  const fovZoom = isTablet ? 36 : 33;
-  const halfHeightRad = ((fovZoom / 2) * Math.PI) / 180;
-  const targetDistance = (LAPTOP_DIMS.screenHeight / 2 / Math.tan(halfHeightRad)) * (isTablet ? 1.82 : 1.56);
+  // Target Stage D display fill: ~78–84% of viewport width on desktop
+  // while leaving generous >=24px clearance below the floating pill navbar at 1280×720+
+  const fovZoom = isTablet ? 36 : 34;
+  const vFovRad = (fovZoom * Math.PI) / 180;
+  const halfHeightTan = Math.tan(vFovRad / 2);
+  const halfWidthTan = halfHeightTan * Math.max(0.6, viewportAspect);
+
+  const fillW = isTablet ? 0.86 : 0.76;
+  const fillH = isTablet ? 0.62 : 0.74;
+  const distForWidth = LAPTOP_DIMS.screenWidth / (2 * halfWidthTan * fillW);
+  const distForHeight = LAPTOP_DIMS.screenHeight / (2 * halfHeightTan * fillH);
+  const targetDistance = Math.max(distForWidth, distForHeight);
 
   // Align camera along the screen normal vector so the display sits completely square
-  // Slight upward vertical framing offset keeps the laptop clear of the floating top navbar
+  // Slight upward vertical framing offset pushes the laptop down to clear the floating navbar
   const screenNormalAngle = laptopRotX + lidRotX;
-  const navClearanceY = isTablet ? 0.16 : 0.14;
+  const navClearanceY = isTablet ? 0.14 : 0.12;
   const camZoom: Vec3 = {
     x: 0,
     y: screenWorld.y + navClearanceY - Math.sin(screenNormalAngle) * targetDistance,
@@ -221,13 +230,13 @@ export function computeShowcaseState(
   };
 
   const camExit: Vec3 = {
-    x: -0.4,
-    y: screenWorld.y + 0.55,
-    z: camZoom.z + 2.4 * baseScaleZ,
+    x: -0.35,
+    y: screenWorld.y + 0.5,
+    z: camZoom.z + 2.5 * baseScaleZ,
   };
 
   const lookClosed: Vec3 = { x: 0, y: laptopPosY + 0.08, z: 0 };
-  const lookOpen: Vec3 = { x: 0, y: screenWorld.y * 0.6 + 0.12, z: -0.35 };
+  const lookOpen: Vec3 = { x: 0, y: screenWorld.y * 0.55 + 0.1, z: -0.3 };
   const lookZoom: Vec3 = { x: 0, y: screenWorld.y + navClearanceY, z: screenWorld.z };
 
   let camPos = lerpVec3(camStart, camOpen, tOpen);
@@ -241,7 +250,7 @@ export function computeShowcaseState(
   }
   if (tExit > 0) {
     camPos = lerpVec3(camPos, camExit, tExit);
-    lookAt = lerpVec3(lookAt, { x: 0, y: screenWorld.y - 0.12, z: screenWorld.z - 0.4 }, tExit);
+    lookAt = lerpVec3(lookAt, { x: 0, y: screenWorld.y - 0.1, z: screenWorld.z - 0.35 }, tExit);
     fov = lerp(fov, 40, tExit);
   }
 
@@ -253,12 +262,12 @@ export function computeShowcaseState(
   const activeProjectIndex = Math.round(projectFloatIndex);
 
   // Overlay fades in once zoom is nearly complete, stays crisp through Stage D, fades out on exit
-  const overlayIn = smoothstep(SHOWCASE_PHASES.zoomEnd - 0.05, SHOWCASE_PHASES.zoomEnd + 0.02, p);
-  const overlayOut = 1 - smoothstep(SHOWCASE_PHASES.exitStart - 0.02, SHOWCASE_PHASES.exitStart + 0.05, p);
+  const overlayIn = smoothstep(SHOWCASE_PHASES.zoomEnd - 0.04, SHOWCASE_PHASES.zoomEnd + 0.02, p);
+  const overlayOut = 1 - smoothstep(SHOWCASE_PHASES.exitStart - 0.02, SHOWCASE_PHASES.exitStart + 0.04, p);
   const overlayOpacity = overlayIn * overlayOut;
 
-  // Keyboard glows gently as the laptop wakes up
-  const keyboardGlow = smoothstep(0.16, 0.36, p) * (1 - tZoom * 0.55);
+  // Keyboard glows subtly as the laptop wakes up (kept delicate to avoid wireframe look)
+  const keyboardGlow = smoothstep(0.18, 0.38, p) * (1 - tZoom * 0.7);
 
   // Scene fade at extreme exit so handoff into the next section is seamless
   const sceneOpacity = 1 - smoothstep(0.93, 1.0, p);

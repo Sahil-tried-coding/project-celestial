@@ -120,52 +120,63 @@ export function buildCelestialLaptop(screenTexture: THREE.Texture): BuiltLaptop 
 
   const chassisMat = track(
     new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#22162d"), // deep plum-graphite anodized aluminum
-      metalness: 0.82,
-      roughness: 0.32,
+      color: new THREE.Color("#1a1724"), // deep Space Black / Celestial plum-graphite
+      metalness: 0.78,
+      roughness: 0.38,
       roughnessMap: brushedMap,
       bumpMap: brushedMap,
-      bumpScale: 0.0022,
-      clearcoat: 0.25,
-      clearcoatRoughness: 0.3,
-      envMapIntensity: 0.82,
+      bumpScale: 0.0018,
+      clearcoat: 0.12,
+      clearcoatRoughness: 0.42,
+      envMapIntensity: 0.48,
     }),
   );
 
   const chassisEdgeMat = track(
     new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#45325c"),
-      metalness: 0.86,
-      roughness: 0.26,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.22,
-      envMapIntensity: 0.95,
+      color: new THREE.Color("#292338"),
+      metalness: 0.76,
+      roughness: 0.36,
+      clearcoat: 0.18,
+      clearcoatRoughness: 0.38,
+      envMapIntensity: 0.52,
     }),
   );
 
   const darkMetalMat = track(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#140b1c"),
-      metalness: 0.55,
-      roughness: 0.42,
+      color: new THREE.Color("#0c0a12"),
+      metalness: 0.35,
+      roughness: 0.68,
+      envMapIntensity: 0.25,
+    }),
+  );
+
+  const wellMat = track(
+    new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#09080f"),
+      metalness: 0.15,
+      roughness: 0.85,
+      envMapIntensity: 0.15,
     }),
   );
 
   const keycapMat = track(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#180f22"),
-      metalness: 0.22,
-      roughness: 0.62,
+      color: new THREE.Color("#14111d"),
+      metalness: 0.12,
+      roughness: 0.78,
+      envMapIntensity: 0.18,
     }),
   );
 
   const keyboardBacklightMaterial = track(
     new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#2c193b"),
-      emissive: new THREE.Color("#9b72b5"),
+      color: new THREE.Color("#120d1c"),
+      emissive: new THREE.Color("#6b4d8a"),
       emissiveIntensity: 0,
-      roughness: 0.6,
-      metalness: 0.05,
+      roughness: 0.8,
+      metalness: 0.0,
     }),
   );
 
@@ -327,7 +338,7 @@ export function buildCelestialLaptop(screenTexture: THREE.Texture): BuiltLaptop 
     bevelEnabled: false,
   }));
   wellGeo.rotateX(Math.PI / 2);
-  const wellMesh = new THREE.Mesh(wellGeo, darkMetalMat);
+  const wellMesh = new THREE.Mesh(wellGeo, wellMat);
   wellMesh.position.set(0, BT + 0.002, kbCenterZ);
   baseGroup.add(wellMesh);
 
@@ -412,23 +423,12 @@ export function buildCelestialLaptop(screenTexture: THREE.Texture): BuiltLaptop 
   tpMesh.position.set(0, BT + 0.003, tpZ);
   baseGroup.add(tpMesh);
 
-  // ═══════════════════════════════════════════════════════════════════════
-  // 2. HINGE CLUTCH BARREL (exact physical rotation axis)
-  // ═══════════════════════════════════════════════════════════════════════
-  const hingeGeo = track(new THREE.CylinderGeometry(hingeRadius, hingeRadius, W * 0.72, 24));
+  // Single recessed matte dark clutch barrel flush inside the hinge gap
+  const hingeGeo = track(new THREE.CylinderGeometry(hingeRadius * 0.88, hingeRadius * 0.88, W * 0.78, 24));
   hingeGeo.rotateZ(Math.PI / 2);
   const hingeMesh = new THREE.Mesh(hingeGeo, darkMetalMat);
-  hingeMesh.position.set(0, hingeY - 0.008, hingeZ);
+  hingeMesh.position.set(0, hingeY - 0.012, hingeZ + 0.008);
   root.add(hingeMesh);
-
-  // Anodized end caps on hinge barrel
-  const capGeo = track(new THREE.CylinderGeometry(hingeRadius * 1.04, hingeRadius * 1.04, 0.14, 20));
-  capGeo.rotateZ(Math.PI / 2);
-  for (const side of [-1, 1]) {
-    const cap = new THREE.Mesh(capGeo, chassisEdgeMat);
-    cap.position.set(side * (W * 0.36), hingeY - 0.008, hingeZ);
-    root.add(cap);
-  }
 
   // ═══════════════════════════════════════════════════════════════════════
   // 3. LID PIVOT GROUP (pivots strictly around [0, hingeY, hingeZ])
@@ -539,8 +539,8 @@ export function buildCelestialLaptop(screenTexture: THREE.Texture): BuiltLaptop 
 
   const setPowerState = (bootProgress: number, keyboardGlow: number) => {
     screenMaterial.emissiveIntensity = 0.04 + bootProgress * 0.94;
-    logoEmblemMaterial.emissiveIntensity = 0.32 + bootProgress * 1.05;
-    keyboardBacklightMaterial.emissiveIntensity = keyboardGlow * 0.58;
+    logoEmblemMaterial.emissiveIntensity = 0.28 + bootProgress * 0.85;
+    keyboardBacklightMaterial.emissiveIntensity = keyboardGlow * 0.15;
     cameraIndicatorMaterial.opacity = Math.max(0, Math.min(1, bootProgress * 0.9));
   };
 

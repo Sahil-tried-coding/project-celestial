@@ -1,8 +1,10 @@
 "use client";
 
+import type { RefObject } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
+import { ProjectDiagram } from "./project-diagram";
 import { cn } from "@/lib/utils";
 
 interface LaptopScreenOverlayProps {
@@ -10,22 +12,26 @@ interface LaptopScreenOverlayProps {
   activeIndex: number;
   opacity: number;
   onSelectProject: (index: number) => void;
+  /** DOM element whose position/size is locked directly to the projected 3D OLED screen */
+  screenBoxRef: RefObject<HTMLDivElement | null>;
 }
 
 /**
- * Accessible, crisp DOM-based project showcase aligned seamlessly inside the
- * zoomed 3D laptop display during Stage D.
+ * Accessible, razor-sharp DOM presentation layer projected strictly onto the
+ * inner active OLED display rectangle of the 3D MacBook/laptop during Stage D.
  *
- * Intentionally frameless (no nested inner window border or duplicate chrome
- * bar) so the 3D display's own top bar, Celestial planet artwork, and vector
- * architecture motif remain crisp and unobstructed on the right side while
- * selectable HTML copy sits cleanly over the deep-plum left scrim.
+ * - Generous proportional safe-area padding (`px-[6.5%] py-[5.5%]`) ensures
+ *   zero collision with the display bezel across all desktop/tablet sizes.
+ * - Strict left-axis alignment for badge, title, subtitle, summary, chips, and tech tags.
+ * - Crisp vector SVG architectural diagram occupies the right column cleanly
+ *   with zero overlap and zero blurry baked raster chrome.
  */
 export function LaptopScreenOverlay({
   projects,
   activeIndex,
   opacity,
   onSelectProject,
+  screenBoxRef,
 }: LaptopScreenOverlayProps) {
   const project = projects[activeIndex] ?? projects[0];
   if (!project) return null;
@@ -35,68 +41,103 @@ export function LaptopScreenOverlay({
 
   return (
     <div
+      ref={screenBoxRef}
       className={cn(
-        "pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-8 pt-20 pb-12 sm:px-14 lg:px-20",
+        "pointer-events-none absolute z-20 overflow-hidden",
         isInteractive ? "visible" : "invisible",
       )}
-      style={{ opacity }}
+      style={{
+        opacity,
+        left: "50%",
+        top: "52%",
+        width: "72%",
+        height: "64%",
+        transform: "translate(-50%, -50%)",
+      }}
       aria-hidden={!isInteractive}
     >
-      {/* Sized to float cleanly inside the laptop screen area without obscuring the right-hand artwork */}
-      <div className="relative flex w-full max-w-[820px] flex-col justify-between min-h-[340px] sm:min-h-[390px] px-2 sm:px-4 pt-6">
-        {/* Counter readout aligned quietly top-right inside screen */}
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/45 bg-[#25142E]/85 px-3 py-1 font-mono text-[11px] text-[#E0AED0] backdrop-blur-sm">
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{project.category}</span>
+      {/* Generous proportional safe-area inset strictly inside the active display */}
+      <div className="flex h-full w-full flex-col justify-between px-[6.5%] py-[5.5%]">
+        {/* Crisp Minimal Vector Top Header (replaces blurry baked CanvasTexture chrome) */}
+        <div className="flex items-center justify-between gap-4 border-b border-[#7F639F]/20 pb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#E0AED0]/85" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#7F639F]/70" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#3C4A8F]/85" aria-hidden="true" />
+            <span className="ml-2 truncate font-mono text-[10px] tracking-[0.14em] uppercase text-white/45 sm:text-[11px]">
+              Celestial · Exploration
+            </span>
           </div>
-          <span className="font-mono text-xs tracking-wider text-[#E0AED0]/90">
+          <span className="shrink-0 font-mono text-[11px] tracking-wider text-[#E0AED0]/95">
             0{activeIndex + 1} / 0{projects.length}
           </span>
         </div>
 
-        {/* Dynamic Project Slide Content — left-weighted so planet artwork gleams on right */}
-        <div className="relative min-h-[205px] max-w-[540px]">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="flex flex-col gap-3.5 sm:gap-4"
-            >
-              <div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(12,4,20,0.9)] sm:text-[38px] sm:leading-[1.1]">
+        {/* Main Two-Column Display Grid: strict left-aligned copy + razor-sharp SVG diagram */}
+        <div className="my-auto grid grid-cols-1 items-center gap-6 py-4 md:grid-cols-[1.22fr_0.95fr] lg:gap-10">
+          {/* Left Column — strict shared vertical axis */}
+          <div className="relative min-w-0">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                className="flex flex-col items-start text-left"
+              >
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/45 bg-[#25142E]/85 px-3 py-1 font-mono text-[11px] text-[#E0AED0]">
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{project.category}</span>
+                </div>
+
+                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(12,4,20,0.9)] sm:text-3xl lg:text-[40px] lg:leading-[1.08]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-sm font-medium text-[#E0AED0] sm:text-base">
+
+                <p className="mt-2 text-sm font-medium text-[#E0AED0] lg:text-base">
                   {project.tagline}
                 </p>
-              </div>
 
-              <p className="max-w-lg text-sm leading-relaxed text-white/80 sm:text-[15px]">
-                {project.summary}
-              </p>
+                <p className="mt-3 max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm lg:text-[15px]">
+                  {project.summary}
+                </p>
 
-              <div className="flex flex-wrap gap-2 pt-1">
-                {project.metrics.map((metric) => (
-                  <span
-                    key={metric}
-                    className="inline-flex items-center rounded-lg border border-[#3C4A8F]/55 bg-[#25142E]/75 px-2.5 py-1 font-mono text-xs text-white/95 backdrop-blur-sm"
-                  >
-                    ✦ {metric}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.metrics.map((metric) => (
+                    <span
+                      key={metric}
+                      className="inline-flex items-center rounded-lg border border-[#3C4A8F]/55 bg-[#25142E]/75 px-2.5 py-1 font-mono text-[11px] text-white/95"
+                    >
+                      ✦ {metric}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Right Column — crisp coded SVG architectural diagram */}
+          <div className="hidden items-center justify-end md:flex">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div
+                key={`diagram-${project.id}`}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                className="flex w-full justify-end"
+              >
+                <ProjectDiagram kind={project.previewKind} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* Footer: Tech Tags, Step Switcher, CTA */}
+        {/* Footer: Tech Tags aligned left + Step Indicators & CTA aligned right */}
         <div
           className={cn(
-            "mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#7F639F]/30 pt-4",
+            "flex flex-wrap items-center justify-between gap-4 border-t border-[#7F639F]/25 pt-3.5",
             isInteractive && "pointer-events-auto",
           )}
         >
@@ -104,7 +145,7 @@ export function LaptopScreenOverlay({
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="rounded border border-[#7F639F]/30 bg-[#25142E]/80 px-2 py-0.5 font-mono text-[11px] text-white/75 backdrop-blur-sm"
+                className="rounded border border-[#7F639F]/35 bg-[#25142E]/85 px-2 py-0.5 font-mono text-[11px] text-white/75"
               >
                 {t}
               </span>
@@ -112,7 +153,6 @@ export function LaptopScreenOverlay({
           </div>
 
           <div className="flex items-center gap-4">
-            {/* Direct Project Step Indicators */}
             <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured explorations">
               {projects.map((p, idx) => {
                 const isActive = idx === activeIndex;

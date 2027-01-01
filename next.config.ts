@@ -22,13 +22,13 @@ const securityHeaders = [
       "default-src 'self'",
       isDev
         ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-        : "script-src 'self' 'unsafe-inline'",
+        : "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'", // wasm-unsafe-eval allows local Meshopt GLB decoder (no JS eval)
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
       isDev
-        ? "connect-src 'self' ws: http:"
-        : "connect-src 'self'",
+        ? "connect-src 'self' ws: http: blob:"
+        : "connect-src 'self' blob:", // blob: allows Three.js GLTFLoader to decode embedded local GLB textures
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

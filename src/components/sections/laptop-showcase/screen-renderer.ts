@@ -102,138 +102,34 @@ function drawProjectBackdrop(
 
   drawSubtleGrid(ctx, 0.1);
 
-  // Composite real brand artwork on the right side (no fabricated stock photos)
+  // Composite real brand artwork softly on the right third (zero fabricated stock photos)
   const img = project.brandAsset ? assets.get(project.brandAsset) : undefined;
   if (img && img.complete && img.naturalWidth > 0) {
     ctx.save();
-    ctx.globalAlpha = alpha * (project.brandAsset?.includes("magenta-planet") ? 0.62 : 0.48);
-    const drawW = 760;
+    ctx.globalAlpha = alpha * (project.brandAsset?.includes("magenta-planet") ? 0.56 : 0.42);
+    const drawW = 720;
     const drawH = (img.naturalHeight / img.naturalWidth) * drawW;
-    ctx.drawImage(img, CANVAS_W - drawW + 170, CANVAS_H / 2 - drawH / 2 + 12, drawW, drawH);
+    ctx.drawImage(img, CANVAS_W - drawW + 190, CANVAS_H / 2 - drawH / 2 + 10, drawW, drawH);
     ctx.restore();
   }
 
-  // Deep-plum left veil for crisp frameless DOM overlay legibility
+  // Smooth deep-plum vignette left→right for crisp DOM copy & SVG diagram legibility
   const veil = ctx.createLinearGradient(0, 0, CANVAS_W, 0);
   veil.addColorStop(0, "rgba(18, 8, 25, 0.94)");
-  veil.addColorStop(0.54, "rgba(18, 8, 25, 0.80)");
-  veil.addColorStop(0.76, "rgba(18, 8, 25, 0.34)");
-  veil.addColorStop(1, "rgba(18, 8, 25, 0.12)");
+  veil.addColorStop(0.50, "rgba(18, 8, 25, 0.84)");
+  veil.addColorStop(0.76, "rgba(18, 8, 25, 0.46)");
+  veil.addColorStop(1, "rgba(18, 8, 25, 0.28)");
   ctx.fillStyle = veil;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Clean vector architectural diagram accent on the right third
-  drawArchitectureMotif(ctx, project.previewKind);
-
-  // Minimal top window chrome bar (traffic dots + route hint)
-  ctx.fillStyle = "rgba(37, 20, 46, 0.72)";
-  ctx.fillRect(0, 0, CANVAS_W, 44);
-  ctx.strokeStyle = "rgba(127, 99, 159, 0.25)";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(0, 44.5);
-  ctx.lineTo(CANVAS_W, 44.5);
-  ctx.stroke();
-
-  const dotColors = ["#E0AED0", "#7F639F", "#3C4A8F"];
-  dotColors.forEach((c, i) => {
-    ctx.fillStyle = c;
-    ctx.beginPath();
-    ctx.arc(28 + i * 20, 22, 5, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
-  ctx.font = "500 13px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(project.routeHint, CANVAS_W / 2, 26);
-
-  ctx.restore();
-}
-
-function drawArchitectureMotif(ctx: CanvasRenderingContext2D, kind: ProjectItem["previewKind"]) {
-  ctx.save();
-  const ox = 865;
-  const oy = 250;
-
-  if (kind === "distributed") {
-    const nodes = [
-      { x: ox, y: oy + 60, r: 22 },
-      { x: ox + 150, y: oy - 30, r: 18 },
-      { x: ox + 170, y: oy + 145, r: 18 },
-      { x: ox + 285, y: oy + 55, r: 24 },
-      { x: ox + 80, y: oy + 230, r: 14 },
-    ];
-    ctx.strokeStyle = "rgba(224,174,208,0.45)";
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([6, 6]);
-    const edges: Array<[number, number]> = [
-      [0, 1], [0, 2], [1, 3], [2, 3], [0, 4], [4, 2],
-    ];
-    edges.forEach(([a, b]) => {
-      ctx.beginPath();
-      ctx.moveTo(nodes[a].x, nodes[a].y);
-      ctx.lineTo(nodes[b].x, nodes[b].y);
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
-    nodes.forEach((n, i) => {
-      ctx.fillStyle = i % 2 === 0 ? "rgba(37,20,46,0.9)" : "rgba(60,74,143,0.45)";
-      ctx.strokeStyle = i === 0 || i === 3 ? "#E0AED0" : "#7F639F";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    });
-  } else if (kind === "ai") {
-    // Layered orbital rings symbolizing guided orchestration & retrieval
-    for (let i = 0; i < 3; i++) {
-      ctx.strokeStyle = i === 0 ? "rgba(224,174,208,0.45)" : "rgba(127,99,159,0.3)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.ellipse(ox + 135, oy + 110, 175 - i * 44, 92 - i * 22, -0.22 + i * 0.14, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    drawFourPointStar(ctx, ox + 135, oy + 110, 32, "#E0AED0", 24);
-  } else if (kind === "web") {
-    // Shared real-time spatial viewport frames
-    const cards = [
-      { x: ox - 10, y: oy - 10, w: 205, h: 128, s: "#7F639F" },
-      { x: ox + 100, y: oy + 92, w: 210, h: 132, s: "#E0AED0" },
-    ];
-    cards.forEach((c) => {
-      ctx.fillStyle = "rgba(37, 20, 46, 0.72)";
-      ctx.strokeStyle = c.s;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(c.x, c.y, c.w, c.h, 16);
-      ctx.fill();
-      ctx.stroke();
-      // Subtle UI wireframe lines
-      ctx.fillStyle = "rgba(255,255,255,0.22)";
-      ctx.fillRect(c.x + 20, c.y + 24, 96, 8);
-      ctx.fillStyle = "rgba(224,174,208,0.26)";
-      ctx.fillRect(c.x + 20, c.y + 44, 150, 5);
-      ctx.fillStyle = "rgba(127,99,159,0.28)";
-      ctx.fillRect(c.x + 20, c.y + 68, 70, 36);
-      ctx.fillRect(c.x + 102, c.y + 68, 76, 36);
-    });
-  } else {
-    // Design system token grid swatch cards
-    const palette = ["#FFFFFF", "#E0AED0", "#7F639F", "#3C4A8F", "#25142E"];
-    palette.forEach((col, i) => {
-      const colX = ox + (i % 3) * 102;
-      const colY = oy + Math.floor(i / 3) * 112;
-      ctx.fillStyle = col;
-      ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(colX, colY, 84, 84, 18);
-      ctx.fill();
-      ctx.stroke();
-    });
-  }
+  // Subtle top/bottom vignette keeping the full-bleed OLED canvas calm and seamless
+  const vVeil = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+  vVeil.addColorStop(0, "rgba(14, 6, 20, 0.45)");
+  vVeil.addColorStop(0.18, "rgba(14, 6, 20, 0)");
+  vVeil.addColorStop(0.82, "rgba(14, 6, 20, 0)");
+  vVeil.addColorStop(1, "rgba(14, 6, 20, 0.52)");
+  ctx.fillStyle = vVeil;
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
   ctx.restore();
 }
