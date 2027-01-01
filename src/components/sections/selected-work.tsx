@@ -18,7 +18,7 @@ export function SelectedWork() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 overflow-x-clip py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-x-clip py-24 max-sm:py-16 sm:py-32"
       aria-label="Selected Projects"
     >
       {/* Ambient Cosmic Radial Nebulae (smooth multi-stop fade, zero horizontal seam behind sticky stage) */}
@@ -33,7 +33,7 @@ export function SelectedWork() {
       </div>
 
       {/* Section Header */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 max-sm:px-5 sm:px-6 lg:px-8">
         <div className="mb-8 sm:mb-12 max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/30 bg-[#25142E]/70 px-4 py-1.5 backdrop-blur-md mb-4">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
@@ -44,7 +44,7 @@ export function SelectedWork() {
           <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-[42px] md:leading-[1.14]">
             Selected Explorations
           </h2>
-          <p className="mt-3 max-w-xl text-sm sm:text-base text-white/70">
+          <p className="mt-3 max-w-xl text-sm max-sm:text-[15px] sm:text-base text-white/70 max-sm:text-white/85">
             Illustrative directions across software, AI, web platforms and product design.
           </p>
         </div>
@@ -56,7 +56,7 @@ export function SelectedWork() {
       </div>
 
       {/* Interactive Index: Filter Pills & Complete Exploration Cards */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14 sm:mt-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 max-sm:px-5 sm:px-6 lg:px-8 mt-14 max-sm:mt-10 sm:mt-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0AED0]/80">
@@ -83,7 +83,7 @@ export function SelectedWork() {
                   type="button"
                   onClick={() => setFilter(tab.value)}
                   className={cn(
-                    "relative px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-colors duration-150 cursor-pointer select-none active:scale-[0.97]",
+                    "relative px-4 py-1.5 max-sm:min-h-11 rounded-full text-xs font-mono uppercase tracking-wider transition-colors duration-150 cursor-pointer select-none active:scale-[0.97]",
                     isSelected
                       ? "text-[#25142E] font-semibold"
                       : "text-white/70 hover:text-white"
@@ -132,7 +132,7 @@ export function SelectedWork() {
                     duration: 0.24,
                     ease: [0.23, 1, 0.32, 1], // Emil Kowalski UI ease-out curve
                   }}
-                  className="group relative flex flex-col justify-between rounded-3xl border border-[#7F639F]/30 bg-gradient-to-b from-[#2e1939]/90 via-[#25142E]/85 to-[#1c0c24]/95 p-7 sm:p-9 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-200 hover:border-[#E0AED0]/60 hover:shadow-[0_20px_50px_-10px_rgba(20,10,28,0.95),0_0_30px_rgba(224,174,208,0.18)] hover:-translate-y-1"
+                  className="group relative flex flex-col justify-between rounded-3xl border border-[#7F639F]/30 bg-gradient-to-b from-[#2e1939]/90 via-[#25142E]/85 to-[#1c0c24]/95 p-7 max-sm:p-5 sm:p-9 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-200 hover:border-[#E0AED0]/60 hover:shadow-[0_20px_50px_-10px_rgba(20,10,28,0.95),0_0_30px_rgba(224,174,208,0.18)] hover:-translate-y-1"
                 >
                   {/* Decorative Subtle Corner Glow */}
                   <div
@@ -160,7 +160,7 @@ export function SelectedWork() {
                     </p>
 
                     {/* Narrative Description */}
-                    <p className="mt-4 text-xs sm:text-sm text-white/65 leading-relaxed font-normal">
+                    <p className="mt-4 text-xs max-sm:text-[13px] sm:text-sm text-white/65 max-sm:text-white/80 leading-relaxed font-normal">
                       {project.summary}
                     </p>
 
@@ -192,7 +192,7 @@ export function SelectedWork() {
 
                     <a
                       href="#contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0AED0] group-hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 max-sm:min-h-11 text-xs font-semibold text-[#E0AED0] group-hover:text-white transition-colors"
                     >
                       <span>Discuss Architecture</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

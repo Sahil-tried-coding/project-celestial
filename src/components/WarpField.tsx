@@ -44,7 +44,10 @@ export default function WarpField({
 
     const motionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduce = respectReducedMotion && motionMedia.matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Mobile (<640px): cap DPR at 1.5 and run fewer streaks for GPU/battery.
+    const isMobile = window.innerWidth < 640;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    const effectiveCount = isMobile ? Math.round(count * 0.55) : count;
 
     let w = 0;
     let h = 0;
@@ -62,7 +65,7 @@ export default function WarpField({
       s.t = 0.5 + Math.random() * 0.8;
     };
 
-    const stars: Star[] = Array.from({ length: count }, () => {
+    const stars: Star[] = Array.from({ length: effectiveCount }, () => {
       const s = {} as Star;
       spawn(s, true);
       return s;

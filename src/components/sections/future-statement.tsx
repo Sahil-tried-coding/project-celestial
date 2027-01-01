@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 export function FutureStatement() {
@@ -26,33 +27,71 @@ export function FutureStatement() {
       // `bg-clip-text text-transparent` gradient paints reliably across all browsers.
       const split = new SplitText(line1, { type: "words,chars", charsClass: "char-item" });
 
-      gsap.set(split.chars, { opacity: 0.2, y: 14 });
-      gsap.set(line2, { opacity: 0.2, y: 18 });
+      const mm = gsap.matchMedia();
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: "top 78%",
-          end: "center 55%",
-          scrub: 0.6,
-        },
+      // Desktop (>=640px): unchanged scrubbed reveal.
+      mm.add("(min-width: 640px)", () => {
+        gsap.set(split.chars, { opacity: 0.2, y: 14 });
+        gsap.set(line2, { opacity: 0.2, y: 18 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: container,
+            start: "top 78%",
+            end: "center 55%",
+            scrub: 0.6,
+          },
+        });
+
+        tl.to(split.chars, {
+          opacity: 1,
+          y: 0,
+          stagger: 0.025,
+          ease: "power2.out",
+        }).to(
+          line2,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+          },
+          "-=0.2"
+        );
       });
 
-      tl.to(split.chars, {
-        opacity: 1,
-        y: 0,
-        stagger: 0.025,
-        ease: "power2.out",
-      }).to(
-        line2,
-        {
+      // Mobile (<640px): one-shot reveal instead of scrub, so text never
+      // sticks half-dim after a fast thumb flick. Final opacity is 1.
+      mm.add("(max-width: 639px)", () => {
+        gsap.set(split.chars, { opacity: 0, y: 14 });
+        gsap.set(line2, { opacity: 0, y: 18 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: container,
+            start: "top 85%",
+            once: true,
+            toggleActions: "play none none none",
+          },
+        });
+
+        tl.to(split.chars, {
           opacity: 1,
           y: 0,
           duration: 0.5,
+          stagger: 0.02,
           ease: "power2.out",
-        },
-        "-=0.2"
-      );
+        }).to(
+          line2,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+          },
+          "-=0.2"
+        );
+      });
 
       return () => split.revert();
     },
@@ -62,7 +101,7 @@ export function FutureStatement() {
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-[50vh] sm:min-h-[60vh] items-center justify-center overflow-hidden py-24 sm:py-32"
+      className="relative flex min-h-[50vh] max-sm:min-h-0 sm:min-h-[60vh] items-center justify-center overflow-hidden py-24 max-sm:py-16 sm:py-32"
       aria-label="Future Statement"
     >
       {/* Ambient Cosmic Radial Nebulae */}
@@ -80,7 +119,7 @@ export function FutureStatement() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 max-sm:px-5 text-center">
         <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl md:text-7xl lg:text-[78px] lg:leading-[1.12]">
           <span ref={line1Ref} className="text-white block">
             We don&apos;t build for now.
@@ -93,7 +132,7 @@ export function FutureStatement() {
           </span>
         </h2>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm sm:text-base text-white/70 font-normal leading-relaxed">
+        <p className="mx-auto mt-6 max-w-xl max-sm:max-w-[34ch] text-sm max-sm:text-[15px] sm:text-base text-white/70 max-sm:text-white/85 font-normal leading-relaxed max-sm:leading-[1.6]">
           Technology moves exponentially. We engineer systems with modularity and resilience so your infrastructure thrives through the next decade of transformation.
         </p>
       </div>

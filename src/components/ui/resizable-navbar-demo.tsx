@@ -61,14 +61,23 @@ export function ResizableNavbar() {
       </NavBody>
 
       {/* Mobile Navigation */}
-      <MobileNav>
+      <MobileNav className="max-sm:bg-[#25142E]/95 max-sm:px-3">
         <MobileNavHeader>
           <NavbarLogo />
-          <div className="flex items-center gap-2">
-            <AnimatedThemeToggler
-              className="text-white hover:text-[#E0AED0]"
-              aria-label="Toggle theme"
-            />
+          <div className="flex items-center gap-2 max-sm:gap-1.5">
+            {/* Mobile (<640px): compact Book CTA replaces theme toggle in header */}
+            <a
+              href="#contact"
+              className="hidden max-sm:inline-flex max-sm:h-9 max-sm:items-center max-sm:rounded-full max-sm:bg-white max-sm:px-3.5 max-sm:text-xs max-sm:font-semibold max-sm:text-[#25142E] max-sm:shadow-[0_0_20px_rgba(255,255,255,0.25)] max-sm:active:scale-[0.97]"
+            >
+              Book
+            </a>
+            <span className="max-sm:hidden inline-flex">
+              <AnimatedThemeToggler
+                className="text-white hover:text-[#E0AED0]"
+                aria-label="Toggle theme"
+              />
+            </span>
             <MobileNavToggle
               ref={mobileToggleRef}
               controlsId={DRAWER_ID}

@@ -29,7 +29,7 @@ export function ContactCTA() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 max-sm:py-16 sm:py-32"
       aria-label="Contact and Partnership"
     >
       {/* Ambient background glows */}
@@ -41,15 +41,15 @@ export function ContactCTA() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] border border-[#7F639F]/35 bg-gradient-to-b from-[#2e1939]/95 via-[#25142E] to-[#1c0c24] p-8 sm:p-12 lg:p-16 shadow-[0_25px_80px_rgba(20,10,28,0.95),0_0_50px_rgba(127,99,159,0.15)]">
+      <div className="mx-auto max-w-7xl px-4 max-sm:px-5 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] border border-[#7F639F]/35 bg-gradient-to-b from-[#2e1939]/95 via-[#25142E] to-[#1c0c24] p-8 max-sm:p-5 sm:p-12 lg:p-16 shadow-[0_25px_80px_rgba(20,10,28,0.95),0_0_50px_rgba(127,99,159,0.15)]">
           {/* Subtle Cosmic Ring Motif */}
           <div
             className="pointer-events-none absolute -right-20 -bottom-20 h-[450px] w-[450px] rounded-full border border-[#7F639F]/20 opacity-40"
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-sm:gap-8 lg:gap-16 items-center">
             {/* Left: Headline & Booking Info */}
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/35 bg-[#25142E]/80 px-4 py-1.5 backdrop-blur-md mb-6">
@@ -66,14 +66,14 @@ export function ContactCTA() {
                 </span>
               </h2>
 
-              <p className="mt-5 text-sm sm:text-base text-white/75 leading-relaxed font-normal max-w-lg">
+              <p className="mt-5 text-sm max-sm:text-[15px] sm:text-base text-white/75 max-sm:text-white/85 leading-relaxed font-normal max-w-lg">
                 Tell us what you&apos;re trying to build. Share a few details and we can explore the right technical and product direction together.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-4 max-sm:flex-col max-sm:flex-nowrap max-sm:items-stretch max-sm:gap-3">
                 <a
                   href="mailto:hello@projectcelestial.dev?subject=Project%20Inquiry"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#25142E] transition-[transform,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#E0AED0] hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_25px_rgba(255,255,255,0.25)] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 max-sm:w-full max-sm:min-h-[52px] text-sm font-semibold text-[#25142E] transition-[transform,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-[#E0AED0] hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_25px_rgba(255,255,255,0.25)] cursor-pointer"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Book a discovery call</span>
@@ -83,7 +83,7 @@ export function ContactCTA() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center justify-center min-w-[168px] rounded-full border border-[#7F639F]/40 bg-[#25142E]/60 px-5 py-3.5 text-xs font-mono text-white/90 backdrop-blur-md transition-colors duration-150 hover:border-[#E0AED0]/60 hover:bg-[#7F639F]/20 active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[168px] max-sm:w-full max-sm:min-h-[48px] rounded-full border border-[#7F639F]/40 bg-[#25142E]/60 max-sm:bg-[#160e24]/85 px-5 py-3.5 text-xs font-mono text-white/90 backdrop-blur-md transition-colors duration-150 hover:border-[#E0AED0]/60 hover:bg-[#7F639F]/20 active:scale-[0.97] cursor-pointer"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {copied ? (
@@ -126,7 +126,7 @@ export function ContactCTA() {
             </div>
 
             {/* Right: Quick Direct Scope Form */}
-            <div className="rounded-2xl border border-[#7F639F]/30 bg-[#25142E]/70 p-6 sm:p-8 backdrop-blur-xl overflow-hidden min-h-[380px]">
+            <div className="rounded-2xl border border-[#7F639F]/30 bg-[#25142E]/70 p-6 max-sm:p-5 sm:p-8 backdrop-blur-xl overflow-hidden min-h-[380px] max-sm:min-h-0">
               <AnimatePresence mode="wait" initial={false}>
                 {formSubmitted ? (
                   <motion.div
@@ -182,7 +182,7 @@ export function ContactCTA() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Alex Vance"
-                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42]/50 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:border-[#E0AED0] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42]/50 px-4 py-2.5 max-sm:min-h-12 max-sm:text-base text-sm text-white placeholder-white/35 max-sm:placeholder-white/50 focus:border-[#E0AED0] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -197,7 +197,7 @@ export function ContactCTA() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="alex@company.com"
-                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42]/50 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:border-[#E0AED0] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42]/50 px-4 py-2.5 max-sm:min-h-12 max-sm:text-base text-sm text-white placeholder-white/35 max-sm:placeholder-white/50 focus:border-[#E0AED0] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -209,7 +209,7 @@ export function ContactCTA() {
                         id="contact-service"
                         value={formData.service}
                         onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42] px-4 py-2.5 text-sm text-white focus:border-[#E0AED0] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42] px-4 py-2.5 max-sm:min-h-12 max-sm:text-base text-sm text-white focus:border-[#E0AED0] focus:outline-none transition-colors"
                       >
                         <option value="Custom Software">Custom Software &amp; Distributed Systems</option>
                         <option value="AI Systems">AI Systems &amp; Autonomous Agents</option>
@@ -228,13 +228,13 @@ export function ContactCTA() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Briefly describe what you're looking to build..."
-                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42]/50 px-4 py-2.5 text-sm text-white placeholder-white/35 focus:border-[#E0AED0] focus:outline-none transition-colors resize-none"
+                        className="w-full rounded-xl border border-[#7F639F]/35 bg-[#351e42]/50 px-4 py-2.5 max-sm:min-h-12 max-sm:text-base text-sm text-white placeholder-white/35 max-sm:placeholder-white/50 focus:border-[#E0AED0] focus:outline-none transition-colors resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E0AED0] to-[#7F639F] py-3 text-sm font-semibold text-[#25142E] shadow-[0_0_20px_rgba(224,174,208,0.3)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E0AED0] to-[#7F639F] py-3 max-sm:min-h-[52px] text-sm font-semibold text-[#25142E] shadow-[0_0_20px_rgba(224,174,208,0.3)] transition-transform duration-150 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
                     >
                       <span>Transmit Brief</span>
                       <Send className="h-4 w-4" />

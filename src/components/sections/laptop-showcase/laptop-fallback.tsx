@@ -28,7 +28,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
   const isLoading = variant === "loading";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 max-sm:px-5 max-sm:touch-pan-y sm:px-6 lg:px-8">
       {/* Sleek CSS-crafted laptop silhouette shell */}
       <div className="relative mx-auto w-full">
         {/* Display lid */}
@@ -82,7 +82,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
                 <span className="h-2 w-2 rounded-full bg-[#E0AED0]/80" aria-hidden="true" />
                 <span className="h-2 w-2 rounded-full bg-[#7F639F]/70" aria-hidden="true" />
                 <span className="h-2 w-2 rounded-full bg-[#3C4A8F]/80" aria-hidden="true" />
-                <span className="ml-2 truncate font-mono text-[10px] sm:text-[11px] text-white/45">
+                <span className="ml-2 truncate font-mono text-[10px] sm:text-[11px] text-white/45 max-sm:text-white/65">
                   {project.routeHint}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
             </div>
 
             {/* Project Content */}
-            <div className="relative z-10 p-5 sm:p-8 lg:p-10 min-h-[260px] flex flex-col justify-between">
+            <div className="relative z-10 p-5 sm:p-8 lg:p-10 min-h-[260px] max-sm:min-h-[340px] flex flex-col justify-between">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={project.id}
@@ -112,7 +112,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
                   <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#E0AED0]/90">
                     {project.tagline}
                   </p>
-                  <p className="mt-3 max-w-xl text-xs sm:text-sm leading-relaxed text-white/75">
+                  <p className="mt-3 max-w-xl text-xs max-sm:text-[13px] sm:text-sm leading-relaxed text-white/75 max-sm:text-white/85">
                     {project.summary}
                   </p>
 
@@ -134,7 +134,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded border border-[#7F639F]/25 bg-[#25142E]/80 px-2 py-0.5 font-mono text-[11px] text-white/60"
+                      className="rounded border border-[#7F639F]/25 bg-[#25142E]/80 px-2 py-0.5 max-sm:px-2.5 max-sm:py-1 font-mono text-[11px] text-white/60 max-sm:text-white/75"
                     >
                       {t}
                     </span>
@@ -143,7 +143,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
 
                 <a
                   href={project.ctaHref}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#25142E] transition-colors hover:bg-[#E0AED0] active:scale-[0.97]"
+                  className="inline-flex items-center gap-1.5 max-sm:min-h-11 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#25142E] transition-colors hover:bg-[#E0AED0] active:scale-[0.97]"
                 >
                   <span>{project.ctaLabel}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,7 +179,7 @@ export function LaptopFallback({ projects, variant }: LaptopFallbackProps) {
                 aria-selected={isSelected}
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors duration-150 cursor-pointer active:scale-[0.97]",
+                  "rounded-full px-3.5 py-1.5 max-sm:min-h-11 font-mono text-[11px] uppercase tracking-wider transition-colors duration-150 cursor-pointer active:scale-[0.97]",
                   isSelected
                     ? "bg-[#E0AED0] font-semibold text-[#25142E] shadow-[0_0_15px_rgba(224,174,208,0.35)]"
                     : "border border-[#7F639F]/30 bg-[#25142E]/80 text-white/70 hover:border-[#E0AED0]/50 hover:text-white",

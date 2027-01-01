@@ -17,6 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useIsClient } from "@/hooks/use-is-client";
 import { GlassPanel } from "./glass-panel";
+import { AnimatedThemeToggler } from "@/registry/magicui/animated-theme-toggler";
 import styles from "./glass-panel.module.css";
 
 export interface MobileNavLinkItem {
@@ -519,6 +520,19 @@ export function MobileGlassDrawer({
                   })}
                 </nav>
               </LayoutGroup>
+            </div>
+
+            {/* Mobile (<640px): theme toggle lives in drawer (header shows Book CTA) */}
+            <div className="hidden max-sm:flex items-center justify-between border-t border-white/12 px-4 py-2">
+              <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/65">
+                Theme
+              </span>
+              <span className="inline-flex min-h-11 min-w-11 items-center justify-center">
+                <AnimatedThemeToggler
+                  className="grid min-h-11 min-w-11 place-items-center text-white hover:text-[#E0AED0]"
+                  aria-label="Toggle theme"
+                />
+              </span>
             </div>
 
             {/* Bottom CTA Footer — keeps glass translucent continuously to the lower lip */}

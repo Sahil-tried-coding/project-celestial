@@ -33,7 +33,7 @@ export function AboutPhilosophy() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 max-sm:py-16 sm:py-32"
       aria-label="About the Studio"
     >
       {/* Ambient background glows */}
@@ -45,9 +45,9 @@ export function AboutPhilosophy() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 max-sm:px-5 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-3xl mb-14 sm:mb-20">
+        <div className="max-w-3xl mb-14 max-sm:mb-10 sm:mb-20">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/30 bg-[#25142E]/70 px-4 py-1.5 backdrop-blur-md mb-4">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E0AED0]">
@@ -59,7 +59,7 @@ export function AboutPhilosophy() {
             At the intersection of rigorous engineering and luminous design.
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed font-normal">
+          <p className="mt-4 text-sm max-sm:text-[15px] sm:text-base text-white/75 max-sm:text-white/85 leading-relaxed font-normal">
             Project Celestial brings software engineering, product thinking and thoughtful design together. We focus on building digital tools around real workflows, clear goals and the people who use them.
           </p>
         </div>
@@ -71,7 +71,7 @@ export function AboutPhilosophy() {
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-3xl border border-[#7F639F]/25 bg-gradient-to-b from-[#2e1939]/80 via-[#25142E]/70 to-[#1c0c24]/90 p-8 backdrop-blur-xl transition-all duration-300 hover:border-[#E0AED0]/50 hover:shadow-[0_15px_40px_-10px_rgba(20,10,28,0.9),0_0_25px_rgba(127,99,159,0.15)]"
+                className="group relative flex flex-col justify-between rounded-3xl border border-[#7F639F]/25 bg-gradient-to-b from-[#2e1939]/80 via-[#25142E]/70 to-[#1c0c24]/90 p-8 max-sm:p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#E0AED0]/50 hover:shadow-[0_15px_40px_-10px_rgba(20,10,28,0.9),0_0_25px_rgba(127,99,159,0.15)]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -87,7 +87,7 @@ export function AboutPhilosophy() {
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed font-normal">
+                  <p className="mt-3 text-xs max-sm:text-[13px] sm:text-sm text-white/70 max-sm:text-white/85 leading-relaxed font-normal">
                     {pillar.description}
                   </p>
                 </div>
@@ -106,7 +106,7 @@ export function AboutPhilosophy() {
         </div>
 
         {/* Studio Benchmarks Bar */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-8 rounded-2xl border border-[#7F639F]/25 bg-[#25142E]/60 backdrop-blur-md">
+        <div className="mt-12 max-sm:mt-8 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 max-sm:p-5 sm:p-8 rounded-2xl border border-[#7F639F]/25 bg-[#25142E]/60 backdrop-blur-md">
           {[
             { metric: "Reliable", label: "Reliability by design" },
             { metric: "Efficient", label: "Performance-aware build" },
@@ -117,7 +117,7 @@ export function AboutPhilosophy() {
               <span className="font-display text-xl sm:text-[26px] font-bold text-white tracking-tight">
                 {item.metric}
               </span>
-              <span className="mt-1 text-xs text-white/60 font-mono">
+              <span className="mt-1 text-xs text-white/60 max-sm:text-white/75 font-mono">
                 {item.label}
               </span>
             </div>

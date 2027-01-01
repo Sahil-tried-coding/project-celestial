@@ -23,19 +23,19 @@ export function Footer() {
         aria-hidden="true"
       />
 
-      <Container className="relative z-10 py-16 sm:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
+      <Container className="relative z-10 py-16 max-sm:px-5 max-sm:pt-12 max-sm:pb-[calc(2rem+env(safe-area-inset-bottom))] sm:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 max-sm:gap-8 lg:gap-12">
           {/* Brand Info & Mission (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-base font-semibold tracking-[0.2em] text-white uppercase hover:text-[#E0AED0] transition-colors"
+              className="inline-flex items-center gap-2 max-sm:min-h-11 text-base font-semibold tracking-[0.2em] text-white uppercase hover:text-[#E0AED0] transition-colors"
             >
               <span>CELESTIAL</span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
             </Link>
 
-            <p className="max-w-sm text-xs sm:text-sm text-white/70 leading-relaxed font-normal">
+            <p className="max-w-sm text-xs max-sm:text-[13px] sm:text-sm text-white/70 max-sm:text-white/85 leading-relaxed font-normal">
               {siteConfig.description}
             </p>
 
@@ -49,29 +49,37 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Mobile (<640px): full-width Book a call CTA */}
+          <a
+            href="#contact"
+            className="hidden max-sm:flex max-sm:min-h-[52px] w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-[#25142E] shadow-[0_0_24px_rgba(255,255,255,0.2)] active:scale-[0.98]"
+          >
+            Book a call
+          </a>
+
           {/* Column 1: Capabilities */}
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#E0AED0] mb-4">
               Disciplines
             </p>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 max-sm:space-y-0 text-xs sm:text-sm">
               <li>
-                <a href="#capabilities" className="text-white/70 hover:text-white transition-colors">
+                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Custom Software
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="text-white/70 hover:text-white transition-colors">
+                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   AI Systems
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="text-white/70 hover:text-white transition-colors">
+                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Web Platforms
                 </a>
               </li>
               <li>
-                <a href="#capabilities" className="text-white/70 hover:text-white transition-colors">
+                <a href="#capabilities" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Product Design
                 </a>
               </li>
@@ -83,24 +91,24 @@ export function Footer() {
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#E0AED0] mb-4">
               Studio
             </p>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 max-sm:space-y-0 text-xs sm:text-sm">
               <li>
-                <a href="#about" className="text-white/70 hover:text-white transition-colors">
+                <a href="#about" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Philosophy
                 </a>
               </li>
               <li>
-                <a href="#projects" className="text-white/70 hover:text-white transition-colors">
+                <a href="#projects" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Explorations
                 </a>
               </li>
               <li>
-                <a href="#manifesto" className="text-white/70 hover:text-white transition-colors">
+                <a href="#manifesto" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Brand Manifesto
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-white/70 hover:text-white transition-colors">
+                <a href="#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Partnerships
                 </a>
               </li>
@@ -112,14 +120,14 @@ export function Footer() {
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#E0AED0] mb-4">
               Connect
             </p>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 max-sm:space-y-0 text-xs sm:text-sm">
               <li>
-                <a href="#contact" className="text-white/70 hover:text-white transition-colors">
+                <a href="#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Get in touch
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-white/70 hover:text-white transition-colors">
+                <a href="#contact" className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]">
                   Start a project
                 </a>
               </li>
@@ -127,7 +135,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={scrollToTop}
-                  className="text-white/70 hover:text-white transition-colors cursor-pointer"
+                  className="text-white/70 max-sm:text-white/85 hover:text-white transition-colors cursor-pointer max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-[15px]"
                 >
                   Back to top
                 </button>
@@ -160,14 +168,14 @@ export function Footer() {
         </div>
 
         {/* Bottom Sub-footer */}
-        <div className="mt-8 pt-8 border-t border-[#7F639F]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/50">
+        <div className="mt-8 pt-8 border-t border-[#7F639F]/20 flex flex-col sm:flex-row items-center max-sm:items-start justify-between gap-4 text-xs font-mono text-white/50 max-sm:text-white/65">
           <p>© {year} Project Celestial. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Built with precision</span>
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 max-sm:min-h-11 text-white/70 max-sm:text-white/85 hover:text-white transition-colors cursor-pointer"
             >
               <span>Back to apex</span>
               <IconArrowUp className="h-3.5 w-3.5" />

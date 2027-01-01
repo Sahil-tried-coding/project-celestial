@@ -90,7 +90,7 @@ export function CapabilitiesConstellation() {
   return (
     <section
       id="capabilities"
-      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32"
+      className="relative scroll-mt-24 overflow-hidden py-24 max-sm:py-16 sm:py-32"
       aria-label="Capabilities Constellation"
     >
       {/* Ambient background depth nebulae */}
@@ -109,9 +109,9 @@ export function CapabilitiesConstellation() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 max-sm:px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-14 sm:mb-20 text-center">
+        <div className="mb-14 max-sm:mb-10 sm:mb-20 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#7F639F]/30 bg-[#25142E]/70 px-4 py-1.5 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#E0AED0]">
@@ -122,13 +122,44 @@ export function CapabilitiesConstellation() {
           <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
             Engineering Capabilities
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-white/70">
+          <p className="mx-auto mt-4 max-w-2xl text-sm max-sm:text-[15px] sm:text-base text-white/70 max-sm:text-white/85">
             Four interconnected orbital disciplines powering the next generation of creative technology and enterprise software.
           </p>
         </div>
 
+        {/* Mobile (<640px): horizontal pill tabs so the detail panel below
+            updates in the same viewport. Desktop cards unchanged. */}
+        <div
+          className="sm:hidden -mx-5 mb-6 flex snap-x flex-row gap-2 overflow-x-auto px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="tablist"
+          aria-label="Select capability"
+        >
+          {capabilities.map((cap) => {
+            const Icon = cap.icon;
+            const isActive = cap.id === activeId;
+            return (
+              <button
+                key={cap.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveId(cap.id)}
+                className={cn(
+                  "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors duration-150 active:scale-[0.98]",
+                  isActive
+                    ? "border-[#E0AED0]/70 bg-[#351e42] text-white shadow-[0_0_20px_rgba(224,174,208,0.25)]"
+                    : "border-[#7F639F]/30 bg-[#25142E]/70 text-white/75"
+                )}
+              >
+                <Icon className={cn("h-4 w-4", isActive ? "text-[#E0AED0]" : "text-white/70")} />
+                <span>{cap.title}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* 4 Interactive Capability Tabs / Constellation Nodes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div className="grid grid-cols-1 max-sm:hidden sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           {capabilities.map((cap) => {
             const Icon = cap.icon;
             const isActive = cap.id === activeId;
@@ -206,7 +237,7 @@ export function CapabilitiesConstellation() {
         </div>
 
         {/* Detailed Capability Showcase Panel (Selected Constellation Focus) */}
-        <div className="relative rounded-3xl border border-[#7F639F]/30 bg-gradient-to-b from-[#2e1939] via-[#25142E] to-[#1e0e26] p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_-15px_rgba(20,10,28,0.9),0_0_30px_rgba(127,99,159,0.1)] overflow-hidden">
+        <div className="relative rounded-3xl max-sm:rounded-2xl border border-[#7F639F]/30 bg-gradient-to-b from-[#2e1939] via-[#25142E] to-[#1e0e26] p-6 max-sm:p-5 sm:p-10 lg:p-12 shadow-[0_20px_60px_-15px_rgba(20,10,28,0.9),0_0_30px_rgba(127,99,159,0.1)] overflow-hidden">
           {/* Constellation SVG Accent Pattern */}
           <div className="pointer-events-none absolute top-4 right-4 sm:top-8 sm:right-8 opacity-20">
             <svg width="140" height="140" viewBox="0 0 100 100" fill="none" className="text-[#E0AED0]">
@@ -255,19 +286,19 @@ export function CapabilitiesConstellation() {
                   {activeCap.shortDesc}
                 </h3>
 
-                <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed font-normal">
+                <p className="mt-4 text-sm max-sm:text-[15px] sm:text-base text-white/80 max-sm:text-white/90 leading-relaxed font-normal">
                   {activeCap.details}
                 </p>
 
                 <div className="mt-8">
-                  <h4 className="text-xs uppercase tracking-[0.16em] text-[#E0AED0] font-mono mb-4">
+                  <h4 className="text-xs max-sm:text-[11px] uppercase tracking-[0.16em] max-sm:tracking-[0.12em] text-[#E0AED0] font-mono mb-4">
                     Key Capabilities & Deliverables
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activeCap.deliverables.map((item, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center gap-2.5 rounded-xl border border-[#7F639F]/20 bg-[#25142E]/50 px-3.5 py-2.5 text-xs sm:text-sm text-white/90"
+                        className="flex items-center gap-2.5 rounded-xl border border-[#7F639F]/20 bg-[#25142E]/50 px-3.5 py-2.5 max-sm:min-h-11 text-xs max-sm:text-[13px] sm:text-sm text-white/90"
                       >
                         <CheckCircle2 className="h-4 w-4 text-[#E0AED0] shrink-0" />
                         <span>{item}</span>
@@ -278,15 +309,15 @@ export function CapabilitiesConstellation() {
               </div>
 
               {/* Right: Technical Stack & Architecture Assurance */}
-              <div className="rounded-2xl border border-[#7F639F]/25 bg-[#25142E]/70 p-6 sm:p-7 backdrop-blur-md">
-                <h4 className="text-xs uppercase tracking-[0.16em] text-[#E0AED0] font-mono mb-4">
+              <div className="rounded-2xl border border-[#7F639F]/25 bg-[#25142E]/70 p-6 max-sm:p-5 sm:p-7 backdrop-blur-md">
+                <h4 className="text-xs max-sm:text-[11px] uppercase tracking-[0.16em] max-sm:tracking-[0.12em] text-[#E0AED0] font-mono mb-4">
                   Core Technologies & Tools
                 </h4>
                 <div className="flex flex-wrap gap-2 mb-8">
                   {activeCap.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="inline-flex items-center rounded-lg border border-[#7F639F]/30 bg-[#351e42]/60 px-3 py-1.5 text-xs font-mono text-white/90 hover:border-[#E0AED0]/50 transition-colors"
+                      className="inline-flex items-center rounded-lg border border-[#7F639F]/30 bg-[#351e42]/60 max-sm:bg-white/[0.06] px-3 py-1.5 text-xs font-mono text-white/90 hover:border-[#E0AED0]/50 transition-colors"
                     >
                       {tech}
                     </span>
@@ -298,16 +329,16 @@ export function CapabilitiesConstellation() {
                     <span className="h-2 w-2 rounded-full bg-[#E0AED0]" />
                     <span>Engineering Practice</span>
                   </div>
-                  <p className="text-xs text-white/70 leading-relaxed">
+                  <p className="text-xs max-sm:text-[13px] text-white/70 max-sm:text-white/85 leading-relaxed">
                     We prioritise thoughtful testing, repeatable delivery workflows and visibility into how systems behave in production.
                   </p>
                 </div>
 
                 <div className="mt-6 pt-6 border-t border-[#7F639F]/20 flex items-center justify-between">
-                  <span className="text-xs text-white/60">Ready to build?</span>
+                  <span className="text-xs text-white/60 max-sm:text-white/75">Ready to build?</span>
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0AED0] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 max-sm:min-h-11 text-xs font-semibold text-[#E0AED0] hover:text-white transition-colors"
                   >
                     <span>Request technical consultation</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

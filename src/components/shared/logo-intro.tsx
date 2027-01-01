@@ -72,7 +72,7 @@ export function LogoMark() {
         width={1956}
         height={313}
         priority
-        className="block h-auto w-[min(80vw,580px)] dark:hidden"
+        className="block h-auto w-[min(80vw,580px)] max-sm:w-[min(88vw,580px)] max-sm:drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] dark:hidden"
       />
       <Image
         src="/images/logo-dark.png"
@@ -80,7 +80,7 @@ export function LogoMark() {
         width={1956}
         height={313}
         priority
-        className="hidden h-auto w-[min(80vw,580px)] dark:block"
+        className="hidden h-auto w-[min(80vw,580px)] max-sm:w-[min(88vw,580px)] max-sm:drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] dark:block"
       />
       <span className="pc-pen-cursor" aria-hidden="true" />
     </span>

@@ -233,7 +233,7 @@ export const MobileNavToggle = React.forwardRef<
       aria-expanded={isOpen}
       aria-controls={controlsId}
       aria-label={isOpen ? "Close menu" : "Open menu"}
-      className="flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform duration-150 hover:text-[#E0AED0] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0AED0] touch-manipulation select-none [-webkit-tap-highlight-color:transparent] cursor-pointer"
+      className="flex h-9 w-9 max-sm:h-11 max-sm:w-11 max-sm:min-h-11 max-sm:min-w-11 items-center justify-center rounded-full text-white transition-transform duration-150 hover:text-[#E0AED0] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0AED0] touch-manipulation select-none [-webkit-tap-highlight-color:transparent] cursor-pointer"
     >
       {isOpen ? (
         <IconX className="h-5 w-5" aria-hidden="true" />
@@ -250,7 +250,7 @@ export const NavbarLogo = () => {
   return (
     <a
       href="#"
-      className="relative z-20 mr-4 flex items-center gap-1.5 px-2 py-1 text-xs font-semibold tracking-[0.2em] text-white uppercase transition-colors hover:text-[#E0AED0]"
+      className="relative z-20 mr-4 flex items-center gap-1.5 px-2 py-1 max-sm:min-h-11 text-xs font-semibold tracking-[0.2em] text-white uppercase transition-colors hover:text-[#E0AED0]"
     >
       <span>CELESTIAL</span>
       <span className="h-1.5 w-1.5 rounded-full bg-[#E0AED0] shadow-[0_0_8px_#E0AED0]" />
