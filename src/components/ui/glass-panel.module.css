@@ -1,0 +1,464 @@
+/*
+ * Project Celestial — Glossy Glass Material & Mobile Drawer Styles
+ * Reference visual inspiration: glassy-sidebar-v5.html
+ * Palette strictly constrained to:
+ *   White (#FFFFFF), Soft Pink (#E0AED0), Muted Violet (#7F639F),
+ *   Indigo Blue (#3C4A8F), Deep Plum (#25142E)
+ */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  /* Subtle darkened veil preserving page luminosity so optical glass genuinely refracts what lies behind it */
+  background: radial-gradient(
+    ellipse 88% 76% at 80% 34%,
+    rgba(37, 20, 46, 0.14) 0%,
+    rgba(28, 12, 36, 0.28) 58%,
+    rgba(20, 8, 27, 0.44) 100%
+  );
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawerPositioner {
+  --pc-glass-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --pc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pc-glass-crisp: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: fixed;
+  z-index: 80;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  width: min(
+    calc(100vw - 1.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
+    292px
+  );
+  max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+/* Reusable Sculptural Glossy Glass Container */
+.glassPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  border-radius: 34px;
+  color: #ffffff;
+}
+
+.glassSurface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  /* Exact optical material signature from glassy-sidebar-v5.html */
+  -webkit-backdrop-filter: blur(24px) saturate(1.6) brightness(0.92);
+  backdrop-filter: blur(24px) saturate(1.6) brightness(0.92);
+  /* Multi-layer crystal translucency strictly within Celestial's 5-color palette */
+  background:
+    radial-gradient(
+      95% 55% at 88% 12%,
+      rgba(224, 174, 208, 0.14) 0%,
+      rgba(127, 99, 159, 0.05) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      90% 50% at 14% 92%,
+      rgba(60, 74, 143, 0.16) 0%,
+      rgba(127, 99, 159, 0.08) 42%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(224, 174, 208, 0.08) 18%,
+      rgba(255, 255, 255, 0.04) 44%,
+      rgba(127, 99, 159, 0.08) 76%,
+      rgba(224, 174, 208, 0.11) 100%
+    );
+  /* Layered depth: ambient shadow, crisp upper lip highlight, lower rim glow, internal volume */
+  box-shadow:
+    0 30px 70px rgba(20, 9, 28, 0.50),
+    0 12px 32px rgba(24, 10, 32, 0.36),
+    0 0 42px rgba(127, 99, 159, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 -1px 0 rgba(224, 174, 208, 0.30),
+    inset 0 0 24px rgba(255, 255, 255, 0.07);
+  transition: background 0.6s ease;
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glassSurface {
+    background: linear-gradient(
+      180deg,
+      rgba(62, 36, 77, 0.96) 0%,
+      rgba(37, 20, 46, 0.98) 54%,
+      rgba(48, 34, 74, 0.97) 100%
+    );
+  }
+}
+
+/* Layered 1px diagonal glossy masked rim highlight */
+.glassSurface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.16) 32%,
+    rgba(224, 174, 208, 0.10) 64%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Upper specular glare + diagonal studio glass reflection + fine inner hairline border */
+.glassSurface::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(34px - 1px);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      118% 46% at 14% 0%,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(224, 174, 208, 0.06) 38%,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      transparent 38%,
+      transparent 68%,
+      rgba(224, 174, 208, 0.06) 100%
+    );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.glassInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  text-shadow: 0 1px 10px rgba(20, 8, 28, 0.52);
+}
+
+.scrollRegion {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Close control matching circular luminous orb trigger in reference */
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #25142e;
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.20),
+    0 4px 14px rgba(20, 9, 28, 0.36);
+  transition:
+    transform 0.24s var(--pc-glass-crisp),
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.closeBtn:focus-visible,
+.navLink:focus-visible,
+.expandBtn:focus-visible,
+.subItem:focus-visible,
+.ctaPrimary:focus-visible {
+  outline: 2px solid #e0aed0;
+  outline-offset: 2px;
+}
+
+.closeBtn:active {
+  transform: scale(0.92);
+}
+
+/* Emblem orb badge in drawer header */
+.brandOrb {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: radial-gradient(circle at 32% 26%, #e0aed0 0%, #7f639f 58%, #3c4a8f 100%);
+  box-shadow:
+    0 4px 16px rgba(224, 174, 208, 0.36),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+/* Active beveled crystal glass pill indicator (matches .ind.a specular rim & highlight) */
+.activePill {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(224, 174, 208, 0.14) 54%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 6px 18px rgba(20, 9, 28, 0.28),
+    0 0 16px rgba(224, 174, 208, 0.16);
+}
+
+/* Interactive navigation link capsule */
+.navRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  min-height: 42px;
+}
+
+.navLink {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 140ms var(--pc-ease-out);
+}
+
+.navLink[data-active="true"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.navLink:active {
+  transform: scale(0.985);
+}
+
+.navLink:active:not([data-active="true"]) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.expandBtn {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.80);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 140ms var(--pc-ease-out);
+}
+
+.expandBtn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.expandChevron {
+  transition: transform 0.4s var(--pc-glass-ease);
+}
+
+.expandChevron[data-expanded="true"] {
+  transform: rotate(180deg);
+}
+
+/* Smooth accordion expand/collapse matching .subs in glassy-sidebar-v5.html */
+.subGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.44s var(--pc-glass-ease);
+}
+
+.subGrid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.subGridInner {
+  overflow: hidden;
+}
+
+.subItem {
+  position: relative;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  padding-left: 55px;
+  padding-right: 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.3s var(--pc-glass-ease);
+}
+
+.subItem::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: -17px;
+  width: 12px;
+  height: 34px;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom-left-radius: 9px;
+  pointer-events: none;
+}
+
+.subItem:first-child::before {
+  top: -8px;
+  height: 25px;
+}
+
+.subDot {
+  position: absolute;
+  left: 41px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 9999px;
+}
+
+.subItem:active {
+  transform: scale(0.985);
+}
+
+/* Contact CTA capsule */
+.ctaPrimary {
+  text-shadow: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 140ms var(--pc-ease-out),
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.ctaPrimary:active {
+  transform: scale(0.975);
+}
+
+/* Pointer-only hover refinements (never trigger sticky tap hover on phones) */
+@media (hover: hover) and (pointer: fine) {
+  .closeBtn:hover {
+    transform: scale(1.1);
+    background: #ffffff;
+    box-shadow:
+      0 0 0 6px rgba(255, 255, 255, 0.28),
+      0 6px 18px rgba(20, 9, 28, 0.42);
+  }
+
+  .navLink:hover:not([data-active="true"]) {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  .expandBtn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .subItem:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateX(3px);
+  }
+
+  .ctaPrimary:hover {
+    background-color: #e0aed0;
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closeBtn,
+  .navLink,
+  .expandBtn,
+  .expandChevron,
+  .subGrid,
+  .subItem,
+  .ctaPrimary {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,38 @@
+/* Scoped radial alpha feathering for hero Magenta Orbital Planet layer */
+.planetLayerMask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 46% at 72% 48%,
+    #000000 24%,
+    rgba(0, 0, 0, 0.78) 46%,
+    rgba(0, 0, 0, 0.28) 72%,
+    transparent 94%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 46% at 72% 48%,
+    #000000 24%,
+    rgba(0, 0, 0, 0.78) 46%,
+    rgba(0, 0, 0, 0.28) 72%,
+    transparent 94%
+  );
+}
+
+@media (min-width: 640px) {
+  .planetLayerMask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 64% 78% at 74% 52%,
+      #000000 38%,
+      rgba(0, 0, 0, 0.92) 55%,
+      rgba(0, 0, 0, 0.48) 73%,
+      rgba(0, 0, 0, 0.1) 87%,
+      transparent 96%
+    );
+    mask-image: radial-gradient(
+      ellipse 64% 78% at 74% 52%,
+      #000000 38%,
+      rgba(0, 0, 0, 0.92) 55%,
+      rgba(0, 0, 0, 0.48) 73%,
+      rgba(0, 0, 0, 0.1) 87%,
+      transparent 96%
+    );
+  }
+}

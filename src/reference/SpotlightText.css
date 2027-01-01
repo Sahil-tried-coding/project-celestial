@@ -1,0 +1,19 @@
+.spot{
+  --x:50%; --y:50%; --r:0px;          /* updated by the component */
+  --dim:rgba(150,156,185,.26);        /* resting (hidden) text colour */
+  --lit:#f1f3fa;                      /* revealed text colour */
+  position:relative;max-width:860px;margin-inline:auto;padding:48px 24px;text-align:center;
+  font-size:clamp(22px,3.1vw,40px);line-height:1.45;font-weight:400;letter-spacing:-.005em;
+  cursor:default;-webkit-user-select:none;user-select:none;
+}
+.spot__base{color:var(--dim)}
+.spot__lit{
+  position:absolute;inset:48px 24px;color:var(--lit);pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,rgba(0,0,0,.85) 35%,transparent 100%);
+          mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,rgba(0,0,0,.85) 35%,transparent 100%);
+  text-shadow:0 0 18px rgba(170,190,255,.25);
+}
+@media (hover:none){ /* touch devices: show text fully */
+  .spot__lit{-webkit-mask-image:none;mask-image:none;position:static}
+  .spot__base{display:none}
+}

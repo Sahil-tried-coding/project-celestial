@@ -1,0 +1,373 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* -------------------------------------------------------------------------
+ * Project Celestial — Design Tokens
+ * Tailwind v4 uses a CSS-first config. Every token below is exposed as a
+ * Tailwind utility automatically through the `@theme inline` block, so
+ * `bg-primary`, `text-foreground`, `border-border`, etc. all work without
+ * a tailwind.config.ts file.
+ * ---------------------------------------------------------------------- */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  /* Strict Brand 5-Color Palette */
+  --pc-deep-plum: #25142E;
+  --pc-soft-pink: #E0AED0;
+  --pc-muted-violet: #7F639F;
+  --pc-indigo-blue: #3C4A8F;
+  --pc-white: #FFFFFF;
+
+  /* Surfaces — Deep Plum foundation */
+  --background: #25142E;
+  --foreground: #FFFFFF;
+  --card: #2e1a39;
+  --card-foreground: #FFFFFF;
+  --popover: #25142E;
+  --popover-foreground: #FFFFFF;
+
+  /* Brand Accents */
+  --primary: #E0AED0;
+  --primary-foreground: #25142E;
+  --secondary: #3C4A8F;
+  --secondary-foreground: #FFFFFF;
+  --muted: #382145;
+  --muted-foreground: #cbb4d6;
+  --accent: #7F639F;
+  --accent-foreground: #FFFFFF;
+
+  /* Feedback */
+  --destructive: #d44d6f;
+  --destructive-foreground: #FFFFFF;
+  --success: #52b788;
+  --success-foreground: #10281b;
+  --warning: #f0a202;
+  --warning-foreground: #25142E;
+
+  /* Structure */
+  --border: rgba(127, 99, 159, 0.28);
+  --input: rgba(127, 99, 159, 0.28);
+  --ring: #E0AED0;
+}
+
+.dark {
+  /* Surfaces — Deep Plum foundation */
+  --background: #25142E;
+  --foreground: #FFFFFF;
+  --card: #2e1a39;
+  --card-foreground: #FFFFFF;
+  --popover: #25142E;
+  --popover-foreground: #FFFFFF;
+
+  /* Brand Accents */
+  --primary: #E0AED0;
+  --primary-foreground: #25142E;
+  --secondary: #3C4A8F;
+  --secondary-foreground: #FFFFFF;
+  --muted: #382145;
+  --muted-foreground: #cbb4d6;
+  --accent: #7F639F;
+  --accent-foreground: #FFFFFF;
+
+  /* Feedback */
+  --destructive: #d44d6f;
+  --destructive-foreground: #FFFFFF;
+  --success: #52b788;
+  --success-foreground: #10281b;
+  --warning: #f0a202;
+  --warning-foreground: #25142E;
+
+  /* Structure */
+  --border: rgba(127, 99, 159, 0.28);
+  --input: rgba(127, 99, 159, 0.28);
+  --ring: #E0AED0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Direct Brand Utility Tokens */
+  --color-plum: #25142E;
+  --color-plum-surface: #2e1a39;
+  --color-plum-elevated: #371f45;
+  --color-pink-soft: #E0AED0;
+  --color-violet-muted: #7F639F;
+  --color-indigo-blue: #3C4A8F;
+  --color-brand-white: #FFFFFF;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+/* -------------------------------------------------------------------------
+ * Base layer
+ * ---------------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Accessible, visible focus state for keyboard users (WCAG 2.4.7) */
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+
+  /* Respect reduced-motion preferences across the app */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Utility layer — skip-to-content link (accessibility)
+ * ---------------------------------------------------------------------- */
+@layer utilities {
+  .sr-only-focusable {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Hero logo "write-on" intro
+ *
+ * Default state (no JS, reduced-motion, or already played this session):
+ * the logo and hero content are simply visible — no clip-path, no
+ * animation. The `.pc-intro` class is added to #pc-logo-hero by a
+ * synchronous inline script (see LogoIntro component) *before paint*,
+ * only when motion is allowed and this is the first load this session.
+ * That keeps every fallback path flash-free.
+ * ---------------------------------------------------------------------- */
+@keyframes pc-logo-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  6% {
+    clip-path: inset(0 89% 0 0);
+  }
+  14% {
+    clip-path: inset(0 78% 0 0);
+  }
+  22% {
+    clip-path: inset(0 70% 0 0);
+  }
+  30% {
+    clip-path: inset(0 60% 0 0);
+  }
+  38% {
+    clip-path: inset(0 53% 0 0);
+  }
+  46% {
+    clip-path: inset(0 51% 0 0);
+  }
+  54% {
+    clip-path: inset(0 42% 0 0);
+  }
+  64% {
+    clip-path: inset(0 32% 0 0);
+  }
+  74% {
+    clip-path: inset(0 22% 0 0);
+  }
+  84% {
+    clip-path: inset(0 12% 0 0);
+  }
+  92% {
+    clip-path: inset(0 5% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes pc-logo-cursor {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  6% {
+    left: 11%;
+  }
+  14% {
+    left: 22%;
+  }
+  22% {
+    left: 30%;
+  }
+  30% {
+    left: 40%;
+  }
+  38% {
+    left: 47%;
+  }
+  46% {
+    left: 49%;
+  }
+  54% {
+    left: 58%;
+  }
+  64% {
+    left: 68%;
+  }
+  74% {
+    left: 78%;
+  }
+  84% {
+    left: 88%;
+  }
+  92% {
+    left: 95%;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes pc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pc-float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes pc-float-1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pc-float-2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+@keyframes pc-float-3 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.pc-float {
+  animation: pc-float 6s ease-in-out infinite;
+}
+
+.pc-float-1 {
+  animation: pc-float-1 5s ease-in-out infinite;
+}
+
+.pc-float-2 {
+  animation: pc-float-2 6.5s ease-in-out infinite 1s;
+}
+
+.pc-float-3 {
+  animation: pc-float-3 5.5s ease-in-out infinite 0.5s;
+}
+
+
+.pc-pen-cursor {
+  @apply bg-primary pointer-events-none absolute top-0 bottom-0 -translate-x-1/2 rounded-full opacity-0;
+  width: 3px;
+  box-shadow: 0 0 16px 3px var(--primary);
+}
+
+.pc-intro .pc-logo-mask {
+  animation: pc-logo-write 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.pc-intro .pc-pen-cursor {
+  animation: pc-logo-cursor 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.pc-intro .pc-fade-in-content {
+  opacity: 0;
+  animation: pc-fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation-delay: 2.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-intro .pc-logo-mask,
+  .pc-intro .pc-pen-cursor,
+  .pc-intro .pc-fade-in-content,
+  .pc-float,
+  .pc-float-1,
+  .pc-float-2,
+  .pc-float-3 {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
+
+::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}

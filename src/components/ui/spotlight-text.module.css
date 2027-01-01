@@ -1,0 +1,83 @@
+/* Cursor-following radial text reveal — scoped to BrandManifesto desktop statement */
+.spot {
+  --pad-y: 28px;
+  --pad-x: 20px;
+
+  /* Subdued lavender/soft pink derived strictly from #7F639F & #E0AED0 */
+  --spot-dim: rgba(212, 170, 214, 0.44);
+  /* Illuminated white with soft pink-lavender glow */
+  --spot-lit: #ffffff;
+  --spot-glow:
+    0 0 18px rgba(224, 174, 208, 0.36),
+    0 0 34px rgba(127, 99, 159, 0.24);
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% + var(--pad-x) * 2);
+  padding: var(--pad-y) var(--pad-x);
+  margin: calc(var(--pad-y) * -1) calc(var(--pad-x) * -1);
+  cursor: default;
+}
+
+.base {
+  display: block;
+  width: 100%;
+  color: var(--spot-dim);
+}
+
+.lit {
+  --x: 50%;
+  --y: 50%;
+  --r: 0px;
+  --lit-o: 0;
+
+  position: absolute;
+  inset: var(--pad-y) var(--pad-x);
+  display: block;
+  color: var(--spot-lit);
+  opacity: var(--lit-o);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r) at var(--x) var(--y),
+    #000 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    transparent 100%
+  );
+  text-shadow: var(--spot-glow);
+}
+
+/*
+ * Desktop capability check + Touch fallback:
+ * Keep `.base` as the single semantic text layer so screen readers on
+ * mobile/touch devices announce the heading cleanly, while rendering
+ * crisp illuminated typography without cursor tracking on touch-primary
+ * screens (including mobile device emulation). Desktop pointers retain
+ * the pointer-driven radial reveal even when OS animation effects are off.
+ */
+@media not all and (hover: hover) and (pointer: fine) {
+  .spot {
+    --pad-y: 0px;
+    --pad-x: 0px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .base {
+    color: var(--spot-lit);
+    text-shadow: 0 0 24px rgba(224, 174, 208, 0.22);
+  }
+
+  .lit {
+    display: none;
+  }
+}
